@@ -1,0 +1,1 @@
+There are currently 3 ways of generating a valid gmsh geometry description
