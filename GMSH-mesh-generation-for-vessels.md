@@ -6,7 +6,7 @@ To convert the mesh outputted by gmsh in to tetgen-format readable by Proteus a 
 cd $PROTEUS_DIR/proteusModel/scripts
 make
 
-Given a valid geo-file, gmsh's native geometry file format, a mesh can be generated as follows: 
+Given a [[Generating a valid gmsh geo file]], gmsh's native geometry file format, a mesh can be generated as follows: 
 
 $PROTEUS_DIR/proteusModel/scripts/generate_gmsh_mesh geo-file lenght-scale
 
