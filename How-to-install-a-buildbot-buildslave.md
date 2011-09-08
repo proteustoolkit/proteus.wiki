@@ -12,13 +12,13 @@ This step is so that you can easily install buildslave using the SYSTEM python a
     tar xzvf virtualenv-1.6.4.tar.gz
     /usr/bin/python virtualenv-1.6.4/virtualenv.py --distribute buildslave-env
 
-#Install the buildbot-slave Python package
+##Install the buildbot-slave Python package
 
     source buildslave-env/bin/activate.csh (our just source buildslave-python/bin/activate for bash)
     pip install buildbot-slave
     cd buildslave-env
 
-#Set up a buildslave and start it
+##Set up a buildslave and start it
 
 Send cekees@gmail.com the OS, compiler, and name of the machine where the buildslave will run. I'll send you back a line like the following:
 
@@ -28,6 +28,6 @@ then start your buildslave:
 
     ./bin/buildslave start proteusbasedir
 
-#Add your buildslave as a cron job (optional)
+##Add your buildslave as a cron job (optional)
 
     crontab -e (add a line something like '@reboot buildbot start proteusbasedir')
