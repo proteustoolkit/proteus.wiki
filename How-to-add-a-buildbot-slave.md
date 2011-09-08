@@ -1,4 +1,4 @@
-##How to add a buildbot slave
+#How to add a buildbot slave
 
 #Add a buildslave user to your system (optional)
 
