@@ -1,3 +1,5 @@
+##How to add a buildbot slave
+
 #Add a buildslave user to your system (optional)
 
 If you have root access you may want to create a user (e.g. buildslave) so that the builders are running in a very simple user environment with tighter security
