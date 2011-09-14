@@ -5,8 +5,8 @@ How to extend proteus
 
 The idea is to add some model or numerical method without explicitly adding to or modifying the exiting proteus package. The basic steps are:
 
-1. Create a github repository
-2. Create files and directories appropriate for a Python package:
+  1. Create a github repository
+  2. Create files and directories appropriate for a Python package:
 
 ::
 
