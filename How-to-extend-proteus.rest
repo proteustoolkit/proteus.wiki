@@ -17,4 +17,4 @@ The idea is to add some model or numerical method without explicitly adding to o
   test/
   demo/
 
-There is quite a bit of flexibility in the layout but it is a good idea to keep the source in one subdirectory, tests for automated testing in another, and full blown demos or benchmarks somewhere else
+There is quite a bit of flexibility in the layout but it is a good idea to keep the source in one subdirectory, tests for automated testing in another, and full blown demos or benchmarks somewhere else. Examples (fairly messy at the moment) are https://github.com/erdc-cm/proteus-mprans, and https://github.com/erdc-cm/proteus-veg.
