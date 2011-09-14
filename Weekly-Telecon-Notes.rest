@@ -19,10 +19,14 @@ Running mainly on ranger this week.
 
 *Next week follow up on Diplas test problems*
 
-Matt
-----
+Matt M.
+-------
 
 *working on wave visualization and boundary condition extraction for next week*
+
+Matthew F.
+----------
+
 
 Chris
 -----
