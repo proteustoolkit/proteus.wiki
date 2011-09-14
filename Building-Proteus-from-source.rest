@@ -1,0 +1,12 @@
+How to build Proteus from the source
+=====================================
+
+13 Sep 2011
+
+Quickstart
+-----------
+
+::
+
+  git clone 
+  export PROTEUS=${HOME}/protues
