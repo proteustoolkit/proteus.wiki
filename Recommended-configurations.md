@@ -4,12 +4,12 @@ Updated 13 Sep 2011
 
 To use these, set `PROTEUS` to the root of your source tree and `PROTEUS_ARCH_OLD` to one of the environments below that most closely fits your system. Copy that file and edit it to set a new value for `PROTEUS_ARCH` (e.g. export PROTEUS_ARCH=my_new_arch` as well as to match your shell (e.g. switch export to setenv for bash to csh, etc.). Then make a new configuration. For example:
 
-`export PROTEUS=${HOME}/proteus
-cp ${PROTEUS}/envConfig/linux.bash ${PROTEUS}/envConfig/linux-centos.bash
-emacs ${PROTEUS}/envConfig/linux-centos.bash #edit PROTEUS_ARCH to be linux-centos.bash
-export PROTEUS_ARCH='linux-centos.bash'
-source ${PROTEUS}/envConfig/linux-centos.bash
-make newConfig`
+`export PROTEUS=${HOME}/proteus`
+`cp ${PROTEUS}/envConfig/linux.bash ${PROTEUS}/envConfig/linux-centos.bash`
+`emacs ${PROTEUS}/envConfig/linux-centos.bash #edit PROTEUS_ARCH to be linux-centos.bash`
+`export PROTEUS_ARCH='linux-centos.bash'`
+`source ${PROTEUS}/envConfig/linux-centos.bash`
+`make newConfig`
 
 If you want to look at each configuration do
 
