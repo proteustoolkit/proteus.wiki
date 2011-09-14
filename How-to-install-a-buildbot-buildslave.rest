@@ -56,6 +56,8 @@ Note that the running buildslave inherits the current environment. We can eventu
 Add your buildslave as a cron job (optional)
 --------------------------------------------
 
+On linux something like the following will work. On Mac OS X it's a bit more involved.
+
 ::
 
     crontab -e 
