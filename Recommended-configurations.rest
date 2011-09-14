@@ -16,13 +16,11 @@ make newConfig
 If you want to look at each configuration do
 
 ::
-
 cd ${PROTEUS}/externalPackages; make editConfig
 
 Then build with
 
 ::
-
 cd ${PROTEUS}; make
 
 Mac OS X 10.6
