@@ -6,7 +6,7 @@ Updated 14 Sep 2011
 Tim
 ---
 
-Planning work.
+Planning dissertation work.
 
 The Henry test problem still differs from published result in the pure molecular diffusion case, front is sharper and moving further than in paper--could be that their method is overly diffusive.
 
@@ -15,9 +15,11 @@ Planning to switch from svn to git version after prospectus defense (next week 1
 Steve
 -----
 
-Working on diplas problem 1.2 this week
+Working on Diplas problem 1.2 this week
 
 *Commit files to svn so chris can merge them onto github version*
+
+*may want to note on wiki which compiler/mpi combinations are broken*
 
 Matt M.
 -------
