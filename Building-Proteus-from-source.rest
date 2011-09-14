@@ -54,7 +54,7 @@ All of the packages in ``${PROTEUS}/externalPackages`` are built using their own
 
 ::
 
-  export EDITOR='emacs -nw' #use a real source code editor please so you don't mess up the whitespace/tab conventions
+  export EDITOR='emacs -nw' #use a real source code editor please i.e. emacs, vi, 
   cd ${PROTEUS}/externalPackages
   make editConfig
 
