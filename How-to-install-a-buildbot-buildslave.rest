@@ -57,6 +57,9 @@ Add your buildslave as a cron job (optional)
 --------------------------------------------
 
 ::
+
     crontab -e 
 
-Add a line something like ``@reboot ${HOME}/buildslave-env/bin/buildbot start ${HOME}/buildslave-env/proteusbasedir``
+Add a line something like 
+
+    @reboot ${HOME}/buildslave-env/bin/buildbot start ${HOME}/buildslave-env/proteusbasedir::
