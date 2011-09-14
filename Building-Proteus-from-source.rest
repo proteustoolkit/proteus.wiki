@@ -6,7 +6,7 @@ How to build Proteus from the source
 Quickstart
 -----------
 
-If you are lucky enough to have a system that matches one of ours in the ``envConfig`` directory then the following may work
+If you are lucky enough to have a system that matches one of ours in the ``envConfig`` directory then the following may work (this example is for linux):
 
 ::
 
@@ -72,3 +72,16 @@ The ``config.py`` file is standard python and allows you to set things like the 
   make -f Makefile.petsc petsc-config
 
 The reason why you can't do this from the standard ``Makefile`` is because we have to use a hack to get ahold of PETSc's variables that has the unfortunate side effect of overwriting `CC` and `CXX`, which will potentially change the way extension modules are built.
+
+Building and installing the proteus python package
+--------------------------------------------------
+
+Proteus has several different kinds of extension modules so at the moment you have to install it with
+
+::
+
+  python setup.py install
+  python setupf.py install
+  python setuppyx.py install
+
+You can also type ``make``. 
