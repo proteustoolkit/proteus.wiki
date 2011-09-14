@@ -1,45 +1,48 @@
 Weekly Telecon Notes
 ====================
 
+Updated 14 Sep 2011
+
 Tim
 ---
 
-Prepping for comps...
+Planning work.
 
 The Henry test problem still differs from published result in the pure molecular diffusion case, front is sharper and moving further than in paper--could be that their method is overly diffusive.
 
-Planning to switch from svn to git version after prospectus defense
+Planning to switch from svn to git version after prospectus defense (next week 19-23 Sep)
 
 Steve
 -----
 
-Running mainly on ranger this week. 
+Working on diplas problem 1.2 this week
 
-*Waiting on Chris to push ranger and lonestar config and working optimized LES code*
-
-*Next week follow up on Diplas test problems*
+*Commit files to svn so chris can merge them onto github version*
 
 Matt M.
 -------
 
-*working on wave visualization and boundary condition extraction for next week*
+*working on wave visualization and boundary condition extraction, moving to garnet to run on more cores*
 
 Matthew F.
 ----------
 
+*looking at numpy f2py config*
 
 Chris
 -----
 
-Working on builbots 
+*working on diplas 1.2*
+
+*working on dtmb*
+
+*working on simple airy waves sim*
 
 intel appears to be working on diamond and lonestar
 
 pgi seems close to working on ranger
 
 garnet is still using gcc
-
-*check dtmb case for next week*
 
 Kenny
 -----
@@ -53,8 +56,4 @@ On vacation
 Ido
 ---
 
-parallel integral calculations working with flcbdfWrappers.globalSum
-
 working through problems in the dtmb case
-
-*send Chris an explanation of how to run the dtmb*
