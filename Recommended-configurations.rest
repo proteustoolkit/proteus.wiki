@@ -1,6 +1,6 @@
 Recommended configurations on various systems
 =============================================
-Updated 13 Sep 2011
+Updated 15 Sep 2011
 
 To use these, set `PROTEUS` to the root of your source tree and `PROTEUS_ARCH_OLD` to one of the environments below that most closely fits your system. Copy that file and edit it to set a new value for `PROTEUS_ARCH` (e.g. export PROTEUS_ARCH=my_new_arch` as well as to match your shell (e.g. switch export to setenv for bash to csh, etc.). Then make a new configuration. For example:
 
@@ -47,7 +47,7 @@ garnet
 
   ${PROTEUS}/envConfig/garnet.gnu.bash
 
-The garnet.pgi configuration compiles fully, but it has a lot of test failures and feels unreliable at this point. An intel configuration based on lonestar.intel might be worth trying.
+The garnet.pgi configuration compiles fully, but it has a lot of test failures and feels unreliable at this point. PGI and gnu appear to be link compatible on this machine, so we might try compiling Python and a few other packages with gnu.
 
 diamond
 --------
@@ -55,15 +55,16 @@ diamond
 
   ${PROTEUS}/envConfig/diamond.csh
 
-This is a mixed intel/gnu configuration. Seems to work OK. 
+This is a mixed intel/gnu configuration. Seems to work OK.
 
 lonestar
 --------
 ::
 
   ${PROTEUS}/envConfig/lonestar.intel.csh
+  ${PROTEUS}/envConfig/lonestar.gnu.csh
 
-This is a mixed intel/gnu configuration. I haven't done much with lonestar.pgi or lonestar.intel.
+Presumably intel is faster, but I haven't tested it. I haven't done much with lonestar.pgi, but I think one angle to try would be to copy lonestar.gnu.ch and try compiling just proteus with the pgi compilers. From what I can tell pgi and gnu are link compatible to a degree.
 
 ranger
 ------
@@ -71,5 +72,5 @@ ranger
 
   ${PROTEUS}/envConfig/ranger.gnu.csh
 
-I've experimented with the ranger.pgi, but it fails a lot of tests throughout the external packages.
+I've experimented with the ranger.pgi, but it fails a lot of tests throughout the external packages. I think ranger.intel could be made to work. As with other systems compiling problematic packages with gnu may be useful.
 
