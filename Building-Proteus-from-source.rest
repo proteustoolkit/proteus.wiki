@@ -17,6 +17,24 @@ If you are lucky enough to have a system that matches one of ours in the ``envCo
   cd proteus
   make
 
+General Configuration Considerations
+------------------------------------
+
+Proteus depends on a lot of 3rd party packages, and the interaction of all the different build systems is complicated. Your environment variables and your actual proteus configuration files will affect the result. For this reason there are sample environments in ``${PROTEUS}/envConfig`` as well as tools for copying and editing existing configurations described below.
+
+Choice of Compilers and Strategies
+----------------------------------
+
+In order of preference:
+
+1. gnu
+2. intel
+3. pgi
+
+*Conservative Strategy:* As a general rule, I've found that a complete gnu compiler collection (gcc,g++,gfortran) and openmpi (built with the gnu collection) is the best starting point for a new machine. The reason is that gcc is likely to be the system compiler and much of the dependencies in proteus were developed with gnu. Most licensed compilers end up being link-compatible with the result (even if they don't make it clear in the documentation). From a working gnu-based config you can recompile performance-critical libraries with an optimizing compiler one at a time. For the gnu-based config, it is best to just leave all the compiler related environment variables unset (e.g. CC/CXX/F77/FC/F90/LD) as long as the gcc/g++/gfortran you want are in your path.
+
+A more agressive strategy is to set your compiler environment variables and config files to use the optimizing compilers and then reconfigure and recompile problematic packages with gnu. For example, zlib,szip, and python can have trouble with MPI wrapper compilers (mpicc) as well as PGI.
+
 Environment Variables
 ---------------------
 
