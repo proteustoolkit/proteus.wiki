@@ -12,10 +12,9 @@ If you are lucky enough to have a system that matches one of ours in the ``envCo
 
   cd ${HOME}
   git clone git@github.com:erdc-cm/proteus.git
-  cd proteus ; git submodule init ; git submodule update
   export PROTEUS=${HOME}/proteus
   source ${PROTEUS}/envConfig/linux.bash
-  cd proteus
+  cd proteus ; git submodule init ; git submodule update
   make
 
 General Configuration Considerations
