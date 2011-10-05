@@ -1,37 +1,34 @@
 Weekly Telecon Notes
 ====================
 
-Updated 14 Sep 2011
+Updated 5 Oct 2011
+
+*Everybody needs to add their required PROTEUS_ARCH settings to the wiki so we can settle on the supported list*
 
 Tim
 ---
 
-Planning dissertation work.
-
 The Henry test problem still differs from published result in the pure molecular diffusion case, front is sharper and moving further than in paper--could be that their method is overly diffusive.
 
-Planning to switch from svn to git version after prospectus defense (next week 19-23 Sep).  
-
-Working to build variable density flow and transport extension module files and should be done by 20 Sep.
+Working on analysis as well as implementation of the conservative form
 
 Steve
 -----
 
-Working on Diplas problem 1.2 this week
+Working on Diplas problems
 
-*Commit files to svn so chris can merge them onto github version*
-
-*may want to note on wiki which compiler/mpi combinations are broken*
+Doing some work on git version and some still in svn to be merged in later
 
 Matt M.
 -------
 
-*working on wave visualization and boundary condition extraction, moving to garnet to run on more cores*
+Finishing the full 3D velocity post-processing of waves3D
+*starting work on wave3D wrapper improvements*
 
 Matthew F.
 ----------
 
-*looking at numpy f2py config*
+*finishing up ftracking conversion to external package and cython wrapper*
 
 Chris
 -----
@@ -42,16 +39,10 @@ Chris
 
 *working on simple airy waves sim*
 
-intel appears to be working on diamond and lonestar
-
-pgi seems close to working on ranger
-
-garnet is still using gcc
+*working on final commits from my proteus working copy on svn*
 
 Kenny
 -----
-
-On vacation
 
 *check into whether SDSC can host a buildbot master*
 
@@ -60,4 +51,5 @@ On vacation
 Ido
 ---
 
-working through problems in the dtmb case
+Mentioned problem where darwin arch is not working in parallel. Maybe two versions of mpi are getting linked in?
+*cleaning up test problems and docs on proteus-mprans*
