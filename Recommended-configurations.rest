@@ -1,6 +1,8 @@
 Recommended configurations on various systems
 =============================================
-Updated 15 Sep 2011
+Updated 6 Oct 2011
+
+Steve uses linux, darwin, ranger, and lonestar.
 
 To use these, set `PROTEUS` to the root of your source tree and `PROTEUS_ARCH_OLD` to one of the environments below that most closely fits your system. Copy that file and edit it to set a new value for `PROTEUS_ARCH` (e.g. export PROTEUS_ARCH=my_new_arch` as well as to match your shell (e.g. switch export to setenv for bash to csh, etc.). Then make a new configuration. For example:
 
@@ -12,6 +14,7 @@ To use these, set `PROTEUS` to the root of your source tree and `PROTEUS_ARCH_OL
   export PROTEUS_ARCH='linux-centos.bash'
   source ${PROTEUS}/envConfig/linux-centos.bash
   make newConfig
+
 
 If you want to look at each configuration do
 
