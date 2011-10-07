@@ -5,7 +5,7 @@ Updated 5 Oct 2011
 
 *Everybody needs to add their required PROTEUS_ARCH settings to the wiki so we can settle on the supported list*
 
-Matthew F. darwin64 (could switch to darwin though), linux, and diamond
+Matthew F: darwin64 (could switch to darwin though), linux, and diamond
 
 Tim
 ---
