@@ -58,3 +58,6 @@ Ido
 
 Mentioned problem where darwin arch is not working in parallel. Maybe two versions of mpi are getting linked in?
 *cleaning up test problems and docs on proteus-mprans*
+running on diamond
+Diamond
+
