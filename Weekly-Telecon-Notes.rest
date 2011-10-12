@@ -3,7 +3,7 @@ Weekly Telecon Notes
 
 Updated 5 Oct 2011
 
-*Everybody needs to add their required PROTEUS_ARCH settings to the wiki so we can settle on the supported list*
+*Everybody needs to add their required PROTEUS_ARCH settings to the wiki so we can settle on the supported list -- on steve's*
 
 Matthew F: darwin64 (could switch to darwin though), linux, and diamond
 
@@ -58,6 +58,7 @@ Ido
 
 Mentioned problem where darwin arch is not working in parallel. Maybe two versions of mpi are getting linked in?
 *cleaning up test problems and docs on proteus-mprans*
-running on diamond
+running on diamond *commit changes*
+
 Diamond
 
