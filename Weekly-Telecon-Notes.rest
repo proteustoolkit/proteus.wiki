@@ -21,6 +21,9 @@ Working on Diplas problems
 
 Doing some work on git version and some still in svn to be merged in later
 
+lonestar.intel
+ranger.gnu
+
 Matt M.
 -------
 
