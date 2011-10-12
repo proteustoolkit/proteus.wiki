@@ -12,7 +12,7 @@ Tim
 
 The Henry test problem still differs from published result in the pure molecular diffusion case, front is sharper and moving further than in paper--could be that their method is overly diffusive.
 
-Working on analysis as well as implementation of the conservative form
+Working on analysis as well as implementation of the conservative form, still having trouble on pure inflow
 
 Steve
 -----
