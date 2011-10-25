@@ -9,10 +9,12 @@ Matthew F: darwin64 (could switch to darwin though), linux, and diamond
 
 Tim
 ---
+A bug was discovered in the LDG routine that computed the interior velocities that get passed to the transport model.  It appears this fixed the performance of the conservative model as well as the issue with the pure molecular diffusion case for the nonconservative model on the Henry test problem.  
 
-The Henry test problem still differs from published result in the pure molecular diffusion case, front is sharper and moving further than in paper--could be that their method is overly diffusive.
+Currently working on a method of manufactured solutions convergence verification as well as setting up the problem, numerics and SO files for the different verification problems.
 
-Working on analysis as well as implementation of the conservative form, still having trouble on pure inflow
+Also, continuing to Work on the a priori error estimate for the conservative model.
+
 
 Steve
 -----
