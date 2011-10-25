@@ -11,7 +11,7 @@ Tim
 ---
 A bug was discovered in the LDG routine that computed the interior velocities that get passed to the transport model.  It appears this fixed the performance of the conservative model as well as the issue with the pure molecular diffusion case for the nonconservative model on the Henry test problem.  
 
-Currently working on a method of manufactured solutions convergence verification as well as setting up the problem, numerics and SO files for the different verification problems.
+Currently working on a method of manufactured solutions convergence verification as well as setting up the problem, numerics and SO files for the different verification problems.  I am also going to try and build the git-Proteus version on my MAC this next week.
 
 Also, continuing to Work on the a priori error estimate for the conservative model.
 
