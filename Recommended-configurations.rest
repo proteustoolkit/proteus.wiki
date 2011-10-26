@@ -76,5 +76,5 @@ ranger
 
   ${PROTEUS}/envConfig/ranger.gnu.csh
 
-I've experimented with the ranger.pgi, but it fails a lot of tests throughout the external packages. I think ranger.intel could be made to work. As with other systems compiling problematic packages with gnu may be useful.
+I've experimented with the ranger.pgi, but it fails a lot of tests throughout the external packages. I think ranger.intel could be made to work. As with other systems compiling problematic packages with gnu may be useful. You may need to use an older version of pytables.
 
