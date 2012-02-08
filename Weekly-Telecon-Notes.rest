@@ -28,5 +28,5 @@ Chris
 
 *working on simple airy waves sim*
 
-*working on final commits from my proteus working copy on svn*
+*working on integrating pyclaw*
 
