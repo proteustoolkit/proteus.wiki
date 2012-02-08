@@ -11,48 +11,22 @@ Trying Goswami Clement with Richards
 Steve
 -----
 
-Working on Diplas problems
-
-Doing some work on git version and some still in svn to be merged in later
-
-lonestar.intel
-ranger.gnu
+running long time simulations on lonestar. Finding wayness is max of 6.
 
 Matt M.
 -------
 
-Finishing the full 3D velocity post-processing of waves3D
-*starting work on wave3D wrapper improvements*
 
 Matthew F.
 ----------
 
-*finishing up ftracking conversion to external package and cython wrapper*
 
 Chris
 -----
-
-*working on diplas 1.2*
 
 *working on dtmb*
 
 *working on simple airy waves sim*
 
 *working on final commits from my proteus working copy on svn*
-
-Kenny
------
-
-*check into whether SDSC can host a buildbot master*
-
-*maybe get a sys admin to move your .bashrc/.profile etc. to see if they're corrupt?*
-
-Ido
----
-
-Mentioned problem where darwin arch is not working in parallel. Maybe two versions of mpi are getting linked in?
-*cleaning up test problems and docs on proteus-mprans*
-running on diamond *commit changes*
-
-Diamond
 
