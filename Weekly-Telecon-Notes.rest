@@ -9,6 +9,7 @@ P2 is not converging at the correct rate
 Trying Goswami Clement with Richards
 Looking at supg type stabilization for DG
 Focus on 2D, optimized code is on back burner
+
 Steve
 -----
 
