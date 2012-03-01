@@ -1,3 +1,4 @@
 Welcome to the proteus wiki!
 
-[Build Insructions](Building-Proteus-from-source)
+[Documentation](http://proteus.usace.army.mil)
+[Build Insructions](https://github.com/erdc-cm/proteus/wiki/Building-Proteus-from-source)
