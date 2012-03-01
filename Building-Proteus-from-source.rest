@@ -101,5 +101,6 @@ Proteus has several different kinds of extension modules so at the moment you ha
   python setup.py install
   python setupf.py install
   python setuppyx.py install
+  python setuppetsc.py install
 
 You can also type ``make``. 
