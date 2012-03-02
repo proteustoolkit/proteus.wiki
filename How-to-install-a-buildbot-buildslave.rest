@@ -17,9 +17,9 @@ If you don't have root access, you will want to isolate your buildslave from you
 
 ::
 
-    wget http://pypi.python.org/packages/source/v/virtualenv/virtualenv-1.6.4.tar.gz
-    tar xzvf virtualenv-1.6.4.tar.gz
-    /usr/bin/python virtualenv-1.6.4/virtualenv.py --distribute buildslave-env
+    wget http://pypi.python.org/packages/source/v/virtualenv/virtualenv-1.7.1.2.tar.gz
+    tar xzvf virtualenv-1.7.1.2.tar.gz
+    /usr/bin/python virtualenv-1.7.1.2/virtualenv.py --distribute buildslave-env
 
 Install the buildbot-slave Python package
 -----------------------------------------
@@ -28,7 +28,7 @@ Activate your virtual environment and install buildbot-slave
 
 ::
 
-    source buildslave-env/bin/activate #activate.csh
+    source buildslave-env/bin/activate # or activate.csh for csh/tcsh
     pip install buildbot-slave
     cd buildslave-env
 
@@ -45,9 +45,8 @@ then start set up your buildslave's environment and start your buildslave:
 
 ::
 
-    cp ${PROTEUS}/envConfig/myWorkingEnv.bash buildslave.bash
-    export ${PROTEUS}=${PWD}/proteusbasedir/myWorkingEnv/build
-    source buildslave.bash
+    export PROTEUS=${PWD}/proteusbasedir/${PROTEUS_ARCH}/build
+    source ${PROTEUS}/envConfig/${PROTEUS_ARCH}.bash
     ./bin/buildslave start proteusbasedir
 
 Note that the running buildslave inherits the current environment. We can eventually set up the buildmaster to create the environment, but it's easier to start by assuming you've got a good working environment.
