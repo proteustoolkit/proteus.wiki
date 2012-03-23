@@ -1,38 +1,4 @@
 Weekly Telecon Notes
 ====================
 
-Tim
----
-Aiming for draft March 
-P1 is working on manufactured solution
-P2 is not converging at the correct rate
-Trying Goswami Clement with Richards
-Looking at supg type stabilization for DG
-Focus on 2D, optimized code is on back burner
-
-Steve
------
-
-running long time simulations on lonestar. Finding wayness is max of 6.
-working on immersed boundary code, integral transforms, and gathering benchmarks
-
-Matt M.
--------
-
-Working on compiling and running air/water benchmarks on garnet
-
-
-Matthew F.
-----------
-
-
-Chris
------
-*provide some guidance on using FLCBDF*
-*go over Tim's TR*
-*working on dtmb*
-
-*working on simple airy waves sim*
-
-*working on integrating pyclaw*
 
