@@ -30,6 +30,19 @@ Then build with
 
   cd ${PROTEUS}; make
 
+Mac OS X 10.8
+-------------
+::
+
+   ${PROTEUS}/envConfig/darwinclang.csh
+
+(cekees) This requires that you install Xcode from the app store and update it. Once it is installed open Xcode.app and select Xcode->preferences->downloads. Select 'commandline tools' under components if it is not already selected.  I selected the box "Check for and install updates automatically" because I would rather get the update and have it break my install than forget to do it; if you have a critical deadline you might want to turn that off though and only manually upgrade. 
+
+Next install gfortran on your system. I get mine from http://hpc.sourceforge.net/ and just grab the latest gfortran-mlion.tar.gz. Install with 'cd /; sudo tar xzvf ~/Downloads/gfortran-mlion.tar.gz'. 
+
+After these two steps you should be able to build it successfully.
+
+
 Mac OS X 10.6
 -------------
 ::
@@ -78,4 +91,3 @@ ranger
   ${PROTEUS}/envConfig/ranger.gnu.csh
 
 I've experimented with the ranger.pgi, but it fails a lot of tests throughout the external packages. I think ranger.intel could be made to work. As with other systems compiling problematic packages with gnu may be useful. You may need to use an older version of pytables.
-
