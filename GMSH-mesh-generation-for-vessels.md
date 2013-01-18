@@ -16,7 +16,7 @@ make
 
 Given a [[valid gmsh geo file]], gmsh's native geometry file format, a mesh can be generated as follows: 
 
-$PROTEUS_DIR/proteusModule/scripts/generate_gmsh_mesh geo-file length-scale
+$PROTEUS/proteusModule/scripts/generate_gmsh_mesh geo-file length-scale
 
 This will create a vtk-file and directory, mesh.$NODES.vtk and mesh$NODES, identifiable by the number of nodes(vertices) in the mesh.
 
