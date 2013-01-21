@@ -1,6 +1,6 @@
 Recommended configurations on various systems
 =============================================
-Updated 6 Oct 2011
+Updated 21 Jan 2013
 
 Tim uses linux, darwin, ranger and lonestar.
 Steve uses linux, darwin, ranger, and lonestar.
