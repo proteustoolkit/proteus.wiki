@@ -1,10 +1,6 @@
 How to install a buildbot buildslave
 ====================================
 
-13 Sep 2011
-
-This is currently only useful for people inside the ERDC firewall.
-
 Add a buildslave user to your system (optional)
 -----------------------------------------------
 
