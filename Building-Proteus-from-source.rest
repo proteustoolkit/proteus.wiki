@@ -3,6 +3,10 @@ How to build Proteus from the source
 
 13 Sep 2011
 
+Bitbucket
+----------
+We now also depend on bitbucket repositories, so you need to go to bitbucket.com and login with your github credentials.
+
 Quickstart
 -----------
 
