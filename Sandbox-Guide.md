@@ -1,3 +1,7 @@
+Examples are in https://github.com/erdc-cm/proteus-sandbox
+
+General form for running from commandline is
+
 parun filename_p.py filename_n.py -l 5 -v (for loglevel 5 and verbose)
 
 Burgers
