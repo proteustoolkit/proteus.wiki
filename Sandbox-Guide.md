@@ -22,10 +22,10 @@ re_vgm_sand_10x10m_2d_p.py re_vgm_sand_10x10m_2d_c0p1_n.py
 
 Shallow  Water Equations
 -------------------------
-sw_2rarefactions_1d_p.py sw_2rarefactions_1d_c0p1_n.py
-sw_2shocks_1d_p.py sw_2shocks_1d_c0p1_n.py
-sw_dam_break_1d_p.py sw_dam_break_1d_dgpk_n.py
-sw_hump_1d_p.py sw_hump_1d_c0p1_n.py
+sw_2rarefactions_1d_p.py sw_2rarefactions_1d_c0p1_n.py  
+sw_2shocks_1d_p.py sw_2shocks_1d_c0p1_n.py  
+sw_dam_break_1d_p.py sw_dam_break_1d_dgpk_n.py  
+sw_hump_1d_p.py sw_hump_1d_c0p1_n.py  
 
 Stokes
 ------
