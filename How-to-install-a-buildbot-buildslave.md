@@ -1,5 +1,3 @@
-### How to install a buildbot buildslave
-
 Here's a short tutorial on buildbot: http://docs.buildbot.net/current/tutorial/firstrun.html
 
 ## Add a buildslave user to your system (optional)
