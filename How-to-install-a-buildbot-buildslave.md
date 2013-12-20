@@ -1,4 +1,7 @@
-Here's a short tutorial on buildbot: http://docs.buildbot.net/current/tutorial/firstrun.html
+Here are some short tutorials on buildbot: 
+
+* http://docs.buildbot.net/current/tutorial/firstrun.html
+* http://docs.buildbot.net/current/tutorial/fiveminutes.html
 
 ## Add a buildslave user to your system (optional)
 
