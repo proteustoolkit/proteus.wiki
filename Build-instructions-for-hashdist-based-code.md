@@ -14,8 +14,8 @@ By default, the Proteus installation process will use profile files that downloa
 Issue the following command to obtain a copy of the Proteus development repository:
 
 ```{bash}
-git clone git@github.com:erdc-cm/proteus.git proteus
-# or https://github.com/erdc-cm/proteus.git for HTTPS or unauthenticated access
+git clone git@github.com:erdc-cm/proteus.git
+# or git clone https://github.com/erdc-cm/proteus.git for HTTPS or unauthenticated access
 ```
 
 Then 
