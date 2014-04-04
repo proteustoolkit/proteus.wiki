@@ -18,7 +18,7 @@ git clone git@github.com:erdc-cm/proteus.git
 # or git clone https://github.com/erdc-cm/proteus.git for HTTPS or unauthenticated access
 ```
 
-Then 
+Then, unless you are building on an supercomputer, do
 
 ```{bash}
 cd proteus
@@ -26,6 +26,10 @@ make
 make check
 ```
 
+If you are building on a supercomputer, then before you run the above, also set the PROTEUS_ARCH environment variable. For example, on garnet.erdc.hpc.mil, do:
+
+```{bash}
+export PROTEUS_ARCH='garnet.gnu'
 This will install proteus and the various packages it depends on in 
 `proteus/{linux2,darwin}`
 
