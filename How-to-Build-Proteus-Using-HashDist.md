@@ -52,6 +52,21 @@ make
 make check
 ```
 
+### Updating Cygwin
+
+We've introduced experimental support in Cygwin for automatically updating your Proteus install to the latest stable branch.
+
+```{bash}
+make update
+```
+
+You may have problems in updating hashdist due to a stale `stable` branch.  You can fix this with the following command:
+
+```{bash}
+cd hashdist
+git remote prune origin
+```
+
 ## Extension modules
 
 For extension modules like `proteus-mprans`, you need to set
