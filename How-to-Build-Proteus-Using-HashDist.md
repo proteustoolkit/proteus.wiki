@@ -2,14 +2,16 @@ The Proteus build process is now integrated with HashDist for simpler isolated i
 
 You will need the following software installed:
 
-* a complete compiler set, with access to C, C++, and Fortran compilers
+* A complete compiler set, with access to C, C++, and Fortran compilers
 * Git
 * Python
 * Make
 
 These should all be available from your system package manager if you are on Linux, or from the [XCode Command-line Tools](http://railsapps.github.io/xcode-command-line-tools.html) on OS X.
 
-By default, the Proteus installation process will use profile files that download and build isolated versions of MPI, Python, PETSc.  It is highly recommended that you keep this default configuration!  If for some reason you need to customize your build further (for example, you are building on a shared-resource cluster or supercomputer), please email the Proteus developers or consult the Proteus Makefile and HashStack2 profile files.
+By default, the Proteus installation process will use profile files that download and build isolated versions of MPI, Python, PETSc.  It is highly recommended that you keep this default configuration!  If for some reason you need to customize your build further (for example, you are building on a shared-resource cluster or supercomputer), please email the Proteus developers or consult the Proteus Makefile and HashStack profile files.
+
+## Obtaining Proteus
 
 Issue the following command to obtain a copy of the Proteus development repository:
 
@@ -18,7 +20,9 @@ git clone git@github.com:erdc-cm/proteus.git
 # or git clone https://github.com/erdc-cm/proteus.git for HTTPS or unauthenticated access
 ```
 
-Then, unless you are building on an supercomputer, do
+### Installing on OS X and Linux
+
+The Proteus developers regularly test master against OS X and Linux before issuing commits, so it is safe to just use the latest commit to the master branch.  
 
 ```{bash}
 cd proteus
@@ -26,14 +30,29 @@ make
 make check
 ```
 
-If you are building on a supercomputer, then before you run the above, also set the PROTEUS_ARCH environment variable. For example, on garnet.erdc.hpc.mil, do:
+### Installing on Cygwin
+
+We don't test as regularly on Cygwin.  It is usually safe to just use master, but we also maintain a more stable branch updated only after being tested on Cygwin:
 
 ```{bash}
-export PROTEUS_ARCH='garnet.gnu'
-This will install proteus and the various packages it depends on in 
-`proteus/{linux2,darwin}`
+cd proteus
+git checkout stable/cygwin
+make 
+make check
+```
 
-where the `{linux2,darwin}` directory will depend on the platform you are on.
+### Installing on the Garnet supercomputer
+
+It is also difficult to test our builds regularly on Garnet, so we recommend using the branch specifically designed for tracking stable builds on Garnet:
+
+```{bash}
+cd proteus
+git checkout stable/garnet
+make 
+make check
+```
+
+## Extension modules
 
 For extension modules like `proteus-mprans`, you need to set
 the `PROTEUS` and `PROTEUS_PREFIX` variables to point to the installed version of proteus.
