@@ -41,18 +41,7 @@ make
 make check
 ```
 
-### Installing on the Garnet supercomputer
-
-It is also difficult to test our builds regularly on Garnet, so we recommend using the branch specifically designed for tracking stable builds on Garnet:
-
-```{bash}
-cd proteus
-git checkout stable/garnet
-make 
-make check
-```
-
-### Updating Cygwin
+#### Updating Cygwin
 
 We've introduced experimental support in Cygwin for automatically updating your Proteus install to the latest stable branch.
 
@@ -66,6 +55,19 @@ You may have problems in updating hashdist due to a stale `stable` branch.  You 
 cd hashdist
 git remote prune origin
 ```
+
+### Installing on the Garnet supercomputer
+
+It is also difficult to test our builds regularly on Garnet, so we recommend using the branch specifically designed for tracking stable builds on Garnet:
+
+```{bash}
+cd proteus
+git checkout stable/garnet
+make 
+make check
+```
+
+Note that on Garnet you will need to manually update your branches.
 
 ## Extension modules
 
