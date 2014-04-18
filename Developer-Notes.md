@@ -14,7 +14,7 @@ stable/garnet | Stable | master |  Last known working build on the Garnet superc
 
 ## HashStack
 
-The HashStack project is a USACE-sponsored collection of known working profiles for a variety of packages in scientific computing, with a focus on those needed for high performance computation of numerical simulations using Python.  The branches mirror HashDist.
+The HashStack project is a USACE-sponsored collection of known working profiles for a variety of packages in scientific computing, with a focus on those needed for high performance computation of numerical simulations using Python.  The branch structure mirrors HashDist.
 
 Branch | Purpose | Descends From | Use
 -------|---------|---------------|-------
