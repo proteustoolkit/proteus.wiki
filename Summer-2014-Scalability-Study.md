@@ -2,6 +2,8 @@ This page presents a collection of small studies over the performance of the Pro
 
 Currently, the study focuses on the behavior of the 2D and 3D dambreak benchmarks from the Proteus-MPRANS private repository.  The study should still be of general value in tuning Proteus on supercomputers.
 
+### Performance Profile
+
 Prior to running the scalability study, I completed several small performance profiles.  
 
 Here's an example snippet for running a performance profile on Garnet.
@@ -27,3 +29,5 @@ gprof2dot -f pstats dambreak_p_run_prof0 | dot -Tpng -o garnet_dambreak_p_run_pr
 ```
 
 ![Dambreak Profile](http://i.imgur.com/nlPnUCP.png)
+
+### 3D Weak Scalability Study
