@@ -22,4 +22,29 @@ This will pause until a partition can be allocated for you.  Once the partition 
 runjob --block $COBALT_PARTNAME --np 4 -p 16 : /home/aron/hello
 ```
 
-More information about [runjob](https://www.alcf.anl.gov/user-guides/running-jobs), which is particular to ALCF, can be found here: 
+More information about [runjob](https://www.alcf.anl.gov/user-guides/running-jobs), which is particular to ALCF, can be found here.
+
+### Non-Interactive Jobs
+
+If you are having difficulty running interactive jobs, you can submit shell scripts instead to the queuing system.
+
+Here's an example script:
+
+```bash
+#PBS -o out.log
+#PBS -n 4
+#PBS -t 00:10:00
+
+resoft
+date
+runjob --block $COBALT_PARTNAME --np 4 -p 16 --envs LD_LIBRARY_PATH=/home/aron/hashstack/proteus.bgq.gnu/lib64 : /home/aron/hashstack/proteus.bgq.gnu/bin/python -c "print 'hello'"
+date
+```
+
+You can submit it with the following command:
+
+```bash
+qsub -t 1:00:00 -n 16 --project=proteus-hashstack --mode script ./test_python.qsub
+```
+
+Note that until the Python has been post-processed with patchelf, it will need an `LD_LIBRARY_PATH` hack.
