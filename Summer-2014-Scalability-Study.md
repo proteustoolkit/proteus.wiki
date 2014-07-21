@@ -1,3 +1,29 @@
 This page presents a collection of small studies over the performance of the Proteus modeling toolkit.
 
 Currently, the study focuses on the behavior of the 2D and 3D dambreak benchmarks from the Proteus-MPRANS private repository.  The study should still be of general value in tuning Proteus on supercomputers.
+
+Prior to running the scalability study, I completed several small performance profiles.  
+
+Here's an example snippet for running a performance profile on Garnet.
+
+```bash
+source /opt/modules/default/init/bash
+module swap PrgEnv-pgi PrgEnv-gnu
+module unload xt-libsci
+module load acml
+source /u/aron/proteus/garnet.gnu/bin/proteus_env.sh
+PARUN=/u/aron/proteus/garnet.gnu/bin/parun
+PROTEUS_PYTHON=$(which python)
+
+cd $PBS_O_WORKDIR
+export MPICH_RANK_REORDER_METHOD=2
+aprun -n 8 -N 4 ${PROTEUS_PYTHON} ${PARUN} dambreak_so.py -l 5 -v -p -O ../inputTemplates/petsc.options.schur_upper_a11_asm_boomeramg 
+```
+
+Note that the `-p` flag is needed to enable the profile.  The performance profile is tabulated and visualized using `gprof2dot`:
+
+```
+gprof2dot -f pstats dambreak_p_run_prof0 | dot -Tpng -o garnet_dambreak_p_run_prof0.png
+```
+
+![Dambreak Profile](http://i.imgur.com/nlPnUCP.png)
