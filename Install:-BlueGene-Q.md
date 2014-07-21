@@ -13,7 +13,7 @@ Unfortunately, these ports are not quite ready for a variety of reasons.  They a
 I've gradually ported the builds for each of these packages into HashDist, starting with Python.  When working on Vesta, it is important to keep in mind that the front-end nodes (fens) execute a different operating system than the compute-nodes (cns).  As a result, code compiled and linked for one architecture tends not to work on the other.  To test executables on the back-end, start up an interactive job like this (you may need to choose a different project):
 
 ```
-qsub -I -t 1:00:00 -n 1 --project=proteus-hashstack
+qsub -I -t 1:00:00 -n 4 --project=proteus-hashstack
 ```
 
 This will pause until a partition can be allocated for you.  Once the partition is allocated, you will be placed back into a shell on the fen, with the ability to submit jobs to the partition:
