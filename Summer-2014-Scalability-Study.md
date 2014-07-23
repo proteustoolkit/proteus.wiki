@@ -30,4 +30,8 @@ gprof2dot -f pstats dambreak_p_run_prof0 | dot -Tpng -o garnet_dambreak_p_run_pr
 
 ![Dambreak Profile](http://i.imgur.com/nlPnUCP.png)
 
-### 3D Weak Scalability Study
+Note that the solver is dominating the simulation's computation time.  This is a well-known trend in high performance computing of numerical models, and is the reason considerable research effort has been poured into the development of scalable preconditioners for the solution of systems of nonlinear equations arising from discretization of important physical models (such as the Navier-Stokes equations).
+
+### 2D/3D Weak Scalability Study
+
+The 2D and 3D scalability study was conducted on the Garnet supercomputer system at ERDC, using the Proteus-MPRANS benchmark 
