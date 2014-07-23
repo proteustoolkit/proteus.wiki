@@ -28,10 +28,18 @@ Note that the `-p` flag is needed to enable the profile.  The performance profil
 gprof2dot -f pstats dambreak_p_run_prof0 | dot -Tpng -o garnet_dambreak_p_run_prof0.png
 ```
 
-![Dambreak Profile](http://i.imgur.com/nlPnUCP.png)
+![Dam break Profile](http://i.imgur.com/nlPnUCP.png)
 
 Note that the solver is dominating the simulation's computation time.  This is a well-known trend in high performance computing of numerical models, and is the reason considerable research effort has been poured into the development of scalable preconditioners for the solution of systems of nonlinear equations arising from discretization of important physical models (such as the Navier-Stokes equations).
 
+## Scalability Studies
+
+All scalability studies were performed on the Garnet supercomputer at ERDC.  Reproducible results are recording into a version controlled Git repository publicly available here: https://github.com/erdc-cm/proteus-profile
+
+### 2D Strong Scalability Study
+
 ### 2D/3D Weak Scalability Study
 
-The 2D and 3D scalability study was conducted on the Garnet supercomputer system at ERDC, using the Proteus-MPRANS benchmark 
+The 2D and 3D scalability study was conducted on the Garnet supercomputer system at ERDC, using the Proteus-MPRANS dambreak benchmark.
+
+The first 
