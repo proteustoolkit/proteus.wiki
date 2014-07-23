@@ -36,10 +36,17 @@ Note that the solver is dominating the simulation's computation time.  This is a
 
 All scalability studies were performed on the Garnet supercomputer at ERDC.  Reproducible results are recording into a version controlled Git repository publicly available here: https://github.com/erdc-cm/proteus-profile
 
+Proteus uses PETSc as its underlying interface for scalably solving systems of linear equations (Proteus implements its own Newton solver).  PETSc provides its own domain decomposition algorithms and preconditioners, and also interfaces to several major libraries for solving systems of equations, such as Hypre
+
 ### 2D Strong Scalability Study
+
+The first study run was a strong scalability test.  This test answers the question, "Can I obtain solutions faster by adding more processors to the problem?"  In an ideal world, doubling the number of processors will double the speed of a simulation.  In real world scenarios, a number of factors prevent this from happening.  
 
 ### 2D/3D Weak Scalability Study
 
 The 2D and 3D scalability study was conducted on the Garnet supercomputer system at ERDC, using the Proteus-MPRANS dambreak benchmark.
 
 The first 
+
+## Further Reading and References
+
