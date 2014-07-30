@@ -48,3 +48,9 @@ qsub -t 1:00:00 -n 16 --project=proteus-hashstack --mode script ./test_python.qs
 ```
 
 Note that until the Python has been post-processed with patchelf, it will need an `LD_LIBRARY_PATH` hack.
+
+## References
+
+* [Bertrand Brelier's slides](http://spscicomp.org/wordpress/wp-content/uploads/2014/05/BertrandBrelier_PythonBGQ.pdf) on porting the Scientific Python stack to BlueGene/Q
+* [IBM BlueGene/Q Application Developer's Guide](http://www.redbooks.ibm.com/redbooks/pdfs/sg247948.pdf)
+* [Jeff Hammond's BG/Q at ALCF Guide](https://wiki.alcf.anl.gov/parts/index.php/Blue_Gene/Q)
