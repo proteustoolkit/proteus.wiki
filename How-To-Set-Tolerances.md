@@ -1,0 +1,1 @@
+Setting tolerances correctly is  important  for accuracy and efficiency. This page is to give a quick overview  of the current approach in Proteus.
