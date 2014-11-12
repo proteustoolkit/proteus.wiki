@@ -50,3 +50,29 @@ The first
 
 ## Further Reading and References
 
+## TODO 
+petsc.NAME
+
+   NAME            |                    RANS2P                           |    Others
+-------------------|-----------------------------------------------------|--------------
+direct             | superlu_dist                                        | superlu_dist
+asm                | asm                                                 | asm
+asm.amg            | asm                                                 | boomeramg
+-------------------|-----------------------------------------------------|-------------- 
+schur.full.direct  | schur, full, superlu_dist on blocks, 1e-10 on schur | superlu_dist 
+scschur.full         | schur, full, asm+superlu,(need schur tols or maxits)| asm
+hur.lower.direct | schur.full.direct  switched to lower                | superlu_dists
+schur.upper.direct | schur.full.direct  switched to upper                | superlu_dist
+-------------------|-----------------------------------------------------|--------------
+schur.full         | schur, full, asm+superlu,(need schur tols or maxits)| asm
+schur.lower        | schur, lower,asm+superlu,(need schur tols or maxits)| asm
+schur.upper        | schur, upper,asm+superlu,(need schur tols or maxits)| asm
+-------------------|-----------------------------------------------------|--------------
+schur.lower.amg    | schur, lower, asm+superlu(vel), p-boomeramg         | boomeramg
+-------------------|-----------------------------------------------------|--------------
+mult.direct.*      |replace schur with multiplicative                    | *
+add.direct.*       |replace schur with additive                          | *
+
+
+
+ 
