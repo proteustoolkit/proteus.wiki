@@ -56,7 +56,17 @@ The new commit can be pushed to his PR, but now there's no need to force-push, s
 
 ### Method 3: Interactive Rebase
 
-A final technique that an integrator (that is, the person responsible for merging proposed changes in to the master branch) can use is to perform an interactive rebase.  An interactive rebase is a powerful technique that allows you to rewrite an entire set of historical changes in a Git repository, including in this case amending the commit in question and "replaying" all of the subsequent commits onto the modified commit.  **Use of this technique is only recommended for advanced Git users, especially since the first two methods are capable of resolving the majority of situations where such a need arises.**
+A final technique that an integrator (that is, the person responsible for merging proposed changes in to the master branch) can use is to perform an interactive rebase.  An interactive rebase is a powerful technique that allows you to rewrite an entire set of historical changes in a Git repository, including in this case amending the commit in question and "replaying" all of the subsequent commits onto the modified commit.  I won't fully introducing interactive rebasing here, but this is the series of Git commands I used to execute the rebase:
+
+```
+gco ahmadia/point_gauges
+git rebase -i 902178ed1bf6068b638d11c769dcc51fab6b2188~1
+git checkout HEAD~1 -- src/LinearSolvers.py src/Transport.py test/poisson_3d_c0p1_n.py
+git commit --amend
+git rebase --continue
+```
+
+**Use of this technique is only recommended for advanced Git users, especially since the first two methods are capable of resolving the majority of situations where such a need arises.**
 
 More reading on rewriting history: 
 [Atlassian](https://www.atlassian.com/git/tutorials/rewriting-history)
