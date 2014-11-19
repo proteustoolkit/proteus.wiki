@@ -35,6 +35,8 @@ git reset --hard ef769dadd584d8725d2800d2645b3790f8677c79
 git push origin +fem_tools_extensions
 ```
 
+**This is the preferred technique for fixing a commit that has no descendents, which is usually a commit that you have just made, but not shared or used yourself in a subsequent commit.**
+
 ### Method 2: Writing a "fix" commit
 
 Unfortunately, I had already started in [another PR](https://github.com/erdc-cm/proteus/pull/153) using this commit, so Chris needs some way to communicate this to me.  Since he's amended a commit that I've now pulled into my repository, a future merge would end up re-introducing the changes he was trying to remove.  The safest thing to do in this situation is to revert the changes into a new commit:
@@ -54,4 +56,8 @@ The new commit can be pushed to his PR, but now there's no need to force-push, s
 
 ### Method 3: Interactive Rebase
 
-A final technique that an integrator (that is, the person responsible for merging proposed changes in to the master branch) can use is to perform an interactive rebase.  An interactive rebase is a powerful technique that allows you to rewrite an entire set of historical changes in a Git repository, including in this case amending the commit in question and "replaying" all of the subsequent commits onto the modified commit.  Use of this technique is only recommended for advanced Git users, especially since the first two methods are capable of resolving the majority of situations where such a need arises.
+A final technique that an integrator (that is, the person responsible for merging proposed changes in to the master branch) can use is to perform an interactive rebase.  An interactive rebase is a powerful technique that allows you to rewrite an entire set of historical changes in a Git repository, including in this case amending the commit in question and "replaying" all of the subsequent commits onto the modified commit.  **Use of this technique is only recommended for advanced Git users, especially since the first two methods are capable of resolving the majority of situations where such a need arises.**
+
+More reading on rewriting history: 
+[Atlassian](https://www.atlassian.com/git/tutorials/rewriting-history)
+[Pro Git](http://git-scm.com/book/en/v2/Git-Tools-Rewriting-History)
