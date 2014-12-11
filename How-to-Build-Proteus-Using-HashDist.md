@@ -69,9 +69,11 @@ make check
 
 Note that on Garnet you will need to manually update your branches.
 
-## Extension modules
+## Proteus extensions
 
-For extension modules like `proteus-mprans`, you need to set
+We are in the process of transitioning proteus extensions away from requiring environment variables.  However, the below advice should still work in the meantime.
+
+For extensions such as `proteus-mprans`, you need to set
 the `PROTEUS` and `PROTEUS_PREFIX` variables to point to the installed version of proteus.
 For example under csh
 
