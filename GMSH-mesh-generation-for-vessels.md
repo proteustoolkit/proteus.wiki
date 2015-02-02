@@ -11,12 +11,12 @@ Unpack in convenient location and and bin directory to path.
 
 To convert the mesh outputted by gmsh in to tetgen-format readable by Proteus a small fortran routine needs to be compiled. This can be done as follows:
 
-cd $PROTEUS_DIR/proteusModule/scripts
+cd $PROTEUS/scripts
 make
 
 Given a [[valid gmsh geo file]], gmsh's native geometry file format, a mesh can be generated as follows: 
 
-$PROTEUS/proteusModule/scripts/generate_gmsh_mesh geo-file length-scale
+$PROTEUS/scripts/generate_gmsh_mesh geo-file length-scale
 
 This will create a vtk-file and directory, mesh.$NODES.vtk and mesh$NODES, identifiable by the number of nodes(vertices) in the mesh.
 
