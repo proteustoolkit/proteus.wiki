@@ -20,6 +20,10 @@ Things you will install on each developer's workstation:
 Things you will need one of:
 * An SSH-accessible server with an economical, backed-up data store, or if you don't have one, a [Rackspace](http://www.rackspace.com/) account
 
+# User's Installation
+
+Note that this assumes the server configuration (described below) is already complete.
+
 # Administrator's Installation
 
 ## Rackspace Cloud
@@ -40,13 +44,16 @@ Once the server is created and running, the Rackspace cloud panel will provide y
 
 ### cloudfuse
 
-On Ubuntu, you'll need to use apt-get to install several cloudfuse prerequisites:
+The next steps install cloudfuse, which allows you to treat Rackspace's high availability Cloud Files store like a local file system.  You can skip these steps if you have access to your own storage on your remote server.  
+
+On Ubuntu, you'll need to use apt-get (as root@cloud) to install several cloudfuse prerequisites:
 
 ```
-apt-get install build-essential libcurl4-openssl-dev libxml2-dev libssl-dev libfuse-dev pkg-config
+apt-get install build-essential libcurl4-openssl-dev \
+                libxml2-dev libssl-dev libfuse-dev pkg-config
 ```
 
-**Warning: You will probably need to adjust the installation based on cloudfuse needs.  If you're having trouble here or with the build, get in touch :)**
+**Warning: You will probably need to adjust the installation based on your exact server configuration.  If you're having trouble here or with the build, get in touch :)**
 
 Now the following commands should work (as root@cloud):
 
@@ -60,4 +67,31 @@ make install
 
 ### configure cloudfuse
 
-Log in using the `lipid_cloud` 
+Now as the lipid_cloud user on cloud, (lipid_cloud@cloud), you'll configure and mount the cloudfuse drive.  Your file should look something like this:
+
+```
+username=lipid_cloud
+api_key=PUT_YOUR_API_KEY_HERE
+use_snet=true
+region=PUT_YOUR_REGION_CODE_HERE
+```
+
+The region code should just be three letters.  Our cloud server is based in Virginia, so our region code is `IAD`.  Use the `lipid_cloud` API key (NOT your primary account API key), which you can obtain from the Rackspace user management panel.  The `use_snet` flag is important, as it saves you from paying bandwidth costs between your Rackspace server and the Rackspace Cloud Files store.
+
+If you've installed and configured everything correctly, the following set of commands should work
+
+```bash
+mkdir ~/cloud-fat
+cloudfuse ~/cloud-fat
+```
+
+You can test your setup by creating a directory (not a file!) in `~/cloud-fat`, and then putting a file in that directory.  For example:
+
+```bash
+mkdir ~/cloud-fat/test-dir
+echo "test stuff" > ~/cloud-fat/test-dir/fat.txt
+```
+
+If everything is working correctly, you should see a new container named `test-dir` appear in your Rackspace Cloud Files panel, and it should contain `fat.txt`.
+
+You are now ready to configure `git-fat` on your developer's systems.  See the user's guide above.
