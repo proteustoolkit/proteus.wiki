@@ -22,7 +22,53 @@ Things you will need one of:
 
 # User's Installation
 
-Note that this assumes the server configuration (described below) is already complete.
+Note that this assumes the server configuration (described below) is already complete.  Again, for the purposes of the guide we assume that you are using a server named `fatcloud`, your shared user name is `cloud.lipid`, and that you have been granted access to this account via a shared password or through your SSH key.
+
+In this section, you will install git-fat, configure it for your repository if this has not already been done, and upload a test "heavy binary" file to your repository.
+
+## Installing git-fat
+
+Note there are two incompatible versions of `git-fat` currently available.  The official version is at https://github.com/jedbrown/git-fat.  The easiest way to install it is through HashDist, but you can also manually install it from the command line:
+
+```
+git clone https://github.com/jedbrown/git-fat
+sudo install -m 755 git-fat/git-fat /usr/local/bin/git-fat
+```
+
+Once `git-fat` is installed, head to your repository to modify (or create if they don't exist) top-level `.gitattributes` and `.gitfat` files.
+
+Edit .gitattributes with glob-patterns for "fatty" files that you want saved in your fat store instead of your Git repository.  Here's an example `.gitattributes` file:
+
+```
+*.h5 filter=fat -crlf
+*.png filter=fat -crlf
+*.jpg filter=fat -crlf
+*.gz  filter=fat -crlf
+```
+
+Now you need to configure `git-fat` to tell it where your fat store is.  Here's an example `.gitfat` file:
+
+```
+[rsync]
+remote = fatcloud:cloud-fat/repo
+```
+
+This assumes that your SSH configuration defines the IP and username for the `fatcloud` host, the CloudFUSE partition is mounted as `cloud-fat`, and that your object store for this repository is named `repo`.
+
+Now enter the following to initialize `git-fat`:
+
+```
+git fat init
+```
+
+If everything is configured correctly, you should now be able to add and commit "fatty" files.  They are not automatically synchronized to the remote server on `git push/pull`.  Whenever you need to upload or download fatty files, use one of:
+
+```
+git fat push
+git fat pull
+```
+
+More information on `git-fat` is located in the [repository's documentation](https://github.com/jedbrown/git-fat).
 
 # Administrator's Installation
 
