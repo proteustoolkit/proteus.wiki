@@ -76,7 +76,7 @@ More information on `git-fat` is located in the [repository's documentation](htt
 
 If you have your own server, you can skip this step.
 
-For the purposes of this guide, we assume the name of your server is `fatcloud` and that you will create a user on the system named `cloud.lipid`.  Our developers built a 512 MB [cloud server](http://www.rackspace.com/knowledge_center/article/learn-more-about-cloud-servers) instance using an Ubuntu 14.10 image on Rackspace, but a recent Linux image should work.  The server cost (at the time of this writing), $6.50 a month.  While you're in your control panel, you also need to set up a user account on Rackspace, fatcloud_lipid, and grant the user access to Rackspace [Cloud Files](http://www.rackspace.com/cloud/files/).
+For the purposes of this guide, we assume the name of your server is `fatcloud` and that you will create a user on the system named `fatcloud_lipid`.  Our developers built a 512 MB [cloud server](http://www.rackspace.com/knowledge_center/article/learn-more-about-cloud-servers) instance using an Ubuntu 14.10 image on Rackspace, but a recent Linux image should work.  The server cost (at the time of this writing), $6.50 a month.  While you're in your control panel, you also need to set up a user account on Rackspace, fatcloud_lipid, and grant the user Admin access to Rackspace [Files](http://www.rackspace.com/cloud/files/).
 
 ## Remote Server
 
@@ -86,7 +86,7 @@ For the purposes of this guide, we assume the name of your server is `fatcloud` 
 
 ### local user
 
-Once the server is created and running, the Rackspace cloud panel will provide you with an IP address and root password to log into the machine.  SSH in as root using your favorite command line client, and then create a new shared user *on the server*: `cloud_lipid`, that developers will SSH in as.  
+Once the server is created and running, the Rackspace cloud panel will provide you with an IP address and root password to log into the machine.  SSH in as root using your favorite command line client, and then create a new shared user *on the server*: `fatcloud_lipid`, that developers will SSH in as.  
 
 ### cloudfuse
 
@@ -95,8 +95,9 @@ The next steps install cloudfuse, which allows you to treat Rackspace's high ava
 On Ubuntu, you'll need to use apt-get (as root@cloud) to install several cloudfuse prerequisites:
 
 ```
+apt-get update
 apt-get install build-essential libcurl4-openssl-dev \
-                libxml2-dev libssl-dev libfuse-dev pkg-config
+                libxml2-dev libssl-dev libfuse-dev pkg-config git
 ```
 
 **Warning: You will probably need to adjust the installation based on your exact server configuration.  If you're having trouble here or with the build, get in touch :)**
@@ -113,16 +114,16 @@ make install
 
 ### configure cloudfuse
 
-Now as the lipid_cloud user on cloud, (lipid_cloud@cloud), you'll configure and mount the cloudfuse drive.  Your file should look something like this:
+Now as the fatcloud_lipid user on cloud, (fatcloud_lipid@fatcloud), you'll configure and mount the cloudfuse drive.  Your file should look something like this:
 
 ```
-username=lipid_cloud
+username=fatcloud_lipid
 api_key=PUT_YOUR_API_KEY_HERE
 use_snet=true
 region=PUT_YOUR_REGION_CODE_HERE
 ```
 
-The region code should just be three letters.  Our cloud server is based in Virginia, so our region code is `IAD`.  Use the `lipid_cloud` API key (NOT your primary account API key), which you can obtain from the Rackspace user management panel.  The `use_snet` flag is important, as it saves you from paying bandwidth costs between your Rackspace server and the Rackspace Cloud Files store.
+The region code should just be three letters.  Our cloud server is based in Virginia, so our region code is `IAD`.  Use the `fatcloud_lipid` API key (NOT your primary account API key), which you can obtain from the Rackspace user management panel.  The `use_snet` flag is important, as it saves you from paying bandwidth costs between your Rackspace server and the Rackspace Cloud Files store.
 
 If you've installed and configured everything correctly, the following set of commands should work
 
