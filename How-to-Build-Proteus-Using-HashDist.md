@@ -63,6 +63,7 @@ It is also difficult to test our builds regularly on Garnet, so we recommend usi
 ```{bash}
 cd proteus
 git checkout stable/garnet
+export PROTEUS_ARCH='garnet.gnu'
 make 
 make check
 ```
