@@ -70,6 +70,24 @@ make check
 
 Note that on Garnet you will need to manually update your branches.
 
+### Installing on the Stampede supercomputer
+
+```{bash}
+cd proteus
+export PROTEUS_ARCH='stampede.gnu'
+make 
+make check
+```
+
+To run Proteus after installation, you must load some modules and set up your environment properly:
+```{bash}
+module purge
+module load TACC
+module swap intel gcc
+export PATH=${PATH_TO_PROTEUS}/stampede.gnu/bin:${PATH}
+export LD_LIBRARY_PATH=${PATH_TO_PROTEUS}/stampede.gnu/lib:${LD_LIBRARY_PATH}
+```
+
 ## Proteus extensions
 
 We are in the process of transitioning proteus extensions away from requiring environment variables.  However, the below advice should still work in the meantime.
