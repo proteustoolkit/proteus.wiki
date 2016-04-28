@@ -18,7 +18,7 @@ Documenting Proteus is mostly the same as `documenting the Python language <http
 Building the documentation
 ==========================
 
-Proteus uses the Sphinx_ tool to generate different formats of the documentation from the docstrings and from a few additional reStructuredText_ files. By default, the proteus stack doesn't contain all the dependencies required to build the documentation. You need to also install `graphviz <www.graphviz.org>`, which is available in most Linux distributions. To build the html documentation (i.e. the proteus website) run::
+Proteus uses the Sphinx_ tool to generate different formats of the documentation from the docstrings and from a few additional reStructuredText_ files. By default, the proteus stack doesn't contain all the dependencies required to build the documentation. You need to also install `graphviz <www.graphviz.org>`_, which is available in most Linux distributions. To build the html documentation (i.e. the proteus website) run::
 
   make doc
 
