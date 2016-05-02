@@ -43,5 +43,4 @@ roams-hashstack | Stable | stable/cygwin | Uses HashStack-private roams branch.
 
 ## Test Suite
 
-Proteus has a collection of unit tests to prevent regressions in the code base.  Developers should include tests whenever developing new features and add tests whenever a bug in the code is found.  To run the test suite, enter the test directory of interest and run the command
-`nosetests . -vv`
+Proteus has a collection of unit tests to prevent regressions in the code base.  Developers should include tests whenever developing new features and add tests whenever a bug in the code is found.  To run the test suite, go to the test directory of interest and run the command `nosetests . -vv`.
