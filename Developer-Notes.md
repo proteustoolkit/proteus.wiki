@@ -40,3 +40,8 @@ master | Development | | New features go here, sometimes before being tested on 
 stable/cygwin | Stable | master |  Last known working profiles on Cygwin, uses HashDist/HashStack stable/cygwin branches
 stable/garnet | Stable | master |  Last known working profiles on the Garnet supercomputer, uses HashDist/HashStack stable/garnet branches
 roams-hashstack | Stable | stable/cygwin | Uses HashStack-private roams branch.
+
+## Test Suite
+
+Proteus has a collection of unit tests to prevent regressions in the code base.  Developers should include tests whenever developing new features and add tests whenever a bug in the code is found.  To run the test suite, enter the test directory of interest and run the command
+`nosetests . -vv`
