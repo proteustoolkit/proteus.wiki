@@ -15,7 +15,7 @@ Documenting Proteus is mostly the same as `documenting the Python language <http
     :return m: midpoint as numpy.array
     """"
 
-There are two acceptable documentation standards used in Proteus, the `Numpy standard <https://github.com/numpy/numpy/blob/master/doc/HOWTO_DOCUMENT.rst.txt>`_ or the `Google standard <http://google.github.io/styleguide/pyguide.html?showone=Comments#Comments>`_.  While many parts of the library do not adhere to this standard, we are working to update older documentation and new additions to the library should use these standards (pull requests updating documentation are greatly appreciated too!)
+There are two acceptable documentation standards used in Proteus, the `Numpy standard <https://github.com/numpy/numpy/blob/master/doc/HOWTO_DOCUMENT.rst.txt>`_ or the `Google standard <http://google.github.io/styleguide/pyguide.html?showone=Comments#Comments>`_.  In general the Numpy standard is preferred but this is not a hard and fast rule.  While the documentation in many parts of the library do not adhere to these standards, we are working to update older documentation and new additions to the library should use these standards (pull requests updating documentation are greatly appreciated too!)
 
 For more examples of proper documentation see `here <http://sphinxcontrib-napoleon.readthedocs.io/en/latest/example_numpy.html>`_ and `here <http://sphinxcontrib-napoleon.readthedocs.io/en/latest/example_google.html>`_.
 
