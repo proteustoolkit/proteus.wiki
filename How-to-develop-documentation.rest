@@ -15,6 +15,9 @@ Documenting Proteus is mostly the same as `documenting the Python language <http
     :return m: midpoint as numpy.array
     """"
 
+There are two acceptable documentation standards in Proteus the `Numpy standard <https://github.com/numpy/numpy/blob/master/doc/HOWTO_DOCUMENT.rst.txt>`_.
+
+
 Building the documentation
 ==========================
 
