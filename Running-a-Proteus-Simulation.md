@@ -1,5 +1,9 @@
 # Setting the Proteus Environment
 
+In order to run a Proteus simulations, you have to make sure that the proper Proteus library paths are set.  In you are running in a Linux OS, add the following to your .bashrc file.
+
+    alias proteusenv="export LD_LIBRARY_PATH=${HOME}/proteus/linux2/lib:${LD_LIBRARY_PATH};export PATH=${HOME}/proteus/linux2/bin:${PATH}"
+
 # Running a Proteus Simulation
 
 Proteus programs typically consist of two files, one that describes the simulation's physics and another that describes the simulation's numerics.  A convention has been adopted in which the physics file is distinguished with a _p, while the numerics is distinguished with a _n.  For the purposes of this tutorial, let's say the physics file is called stokes_2d_p.py and the numerics file is called stokes_2d_n.py.
