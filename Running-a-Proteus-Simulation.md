@@ -32,3 +32,6 @@ In many cases, it will be helpful to run the program with some additional option
 * -C "Options" : This option turns on the program's context.  See below for a more detailed discussion of this.
 * -O dir_name : This option allows you to specify the PETSc solver options used in the simulation.  dir_name should be replaced with the directory and name of the petsc options file 
 
+### Context Options
+
+For many simulations, it will be helpful to change the problem parameters directly from the command line.
