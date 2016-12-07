@@ -1,8 +1,14 @@
 # Setting the Proteus Environment
 
-In order to run a Proteus simulations, you have to make sure that the proper Proteus library paths are set.  In you are running in a Linux OS, add the following to your .bashrc file.
+Once Proteus has been installed, the next step is to make sure that the Proteus library paths are set.  If you are running in Linux OS, add the following to your .bashrc file.
 
     alias proteusenv="export LD_LIBRARY_PATH=${HOME}/proteus/linux2/lib:${LD_LIBRARY_PATH};export PATH=${HOME}/proteus/linux2/bin:${PATH}"
+
+Once this command has been set, you should type 
+
+    proteusenv
+
+in your command window.  This will make Proteus visible from you command prompt.
 
 # Running a Proteus Simulation
 
