@@ -1,0 +1,11 @@
+# Setting the Proteus Environment
+
+# Running a Proteus Simulation
+
+Proteus programs typically consist of two files, one that describes the simulation's physics and another that describes the simulation's numerics.  A convention has been adopted in which the physics file is distinguished with a _p, while the numerics is distinguished with a _n.  For the purposes of this tutorial, let's say the physics file is called stokes_2d_p.py and the numerics file is called stokes_2d_n.py.
+
+If the numerics and physics files are defined properly, a Proteus simulation can be run with the following command
+
+    parun stokes_2d_p.py stokes_2d_n.py
+
+In many cases, it will be helpful to run the 
