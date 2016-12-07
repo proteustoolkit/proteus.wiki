@@ -1,6 +1,6 @@
 # Setting the Proteus Environment
 
-Once Proteus has been installed, the next step is to make sure that the Proteus library paths are set.  If you are running in Linux OS, add the following to your .bashrc file.
+Once Proteus has been installed, the next step is to make sure that the Proteus library paths are set.  If you are running in Linux OS, add the following command to the bottom of your .bashrc file.
 
     alias proteusenv="export LD_LIBRARY_PATH=${HOME}/proteus/linux2/lib:${LD_LIBRARY_PATH};export PATH=${HOME}/proteus/linux2/bin:${PATH}"
 
