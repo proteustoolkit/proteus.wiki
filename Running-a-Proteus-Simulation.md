@@ -8,4 +8,5 @@ If the numerics and physics files are defined properly, a Proteus simulation can
 
     parun stokes_2d_p.py stokes_2d_n.py
 
-In many cases, it will be helpful to run the 
+In many cases, it will be helpful to run the program with some additional options tailored to the exact simulation you are running.
+
