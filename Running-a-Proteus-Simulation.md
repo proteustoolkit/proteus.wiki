@@ -18,5 +18,12 @@ If the numerics and physics files are defined properly, a Proteus simulation can
 
     parun stokes_2d_p.py stokes_2d_n.py
 
-In many cases, it will be helpful to run the program with some additional options tailored to the exact simulation you are running.
+## Parun Options
+
+In many cases, it will be helpful to run the program with some additional options tailored to the exact simulation you are running.  Simply append these options to the end of the command shown above.
+
+* -v  : This will produce verbose output.
+* -l # : This sets the output log detail level.  # should be replaced with a number >= 1.  Larger numbers will display more output
+* -D str : This option send the program output into a subdirectory with the name of str.
+
 
