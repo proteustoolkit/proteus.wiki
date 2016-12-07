@@ -1,4 +1,6 @@
-After running a simulation in Proteus (see **ref**), the next step is to post-process the solution.  One important step in this process will be visualizing the results.  There are number of different scientific visualization softwares avaliable in the open source community including Visit and Paraview.
+After running a simulation in Proteus (see **ref**), the next step will be to post-process the solution.  An important part of this will be visualizing the results.  There are number of different scientific visualization softwares available in the open source community including Visit and Paraview.  The Proteus developers typically use Paraview so you will probably find this the easiest software to use.
+
+The following commands will get you 
 
 1 From Paraview, open the *.xmf file 
 
