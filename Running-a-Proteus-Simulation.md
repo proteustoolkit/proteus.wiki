@@ -4,7 +4,11 @@ Once Proteus has been installed, the next step is to make sure that the Proteus 
 
     alias proteusenv="export LD_LIBRARY_PATH=${HOME}/proteus/linux2/lib:${LD_LIBRARY_PATH};export PATH=${HOME}/proteus/linux2/bin:${PATH}"
 
-Once this command has been set, you should type 
+Next you will need to reload you terminal.  One options is to type
+
+    source ~/.bashrc
+
+in you terminal.  Alternatively you can close your terminal instance and reopen it.  Once this command has been set, you should type 
 
     proteusenv
 
