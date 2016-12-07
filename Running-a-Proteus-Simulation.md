@@ -22,8 +22,9 @@ If the numerics and physics files are defined properly, a Proteus simulation can
 
 In many cases, it will be helpful to run the program with some additional options tailored to the exact simulation you are running.  Simply append these options to the end of the command shown above.
 
-* -v  : This will produce verbose output.
+* -v  : This will produce verbose output
 * -l # : This sets the output log detail level.  # should be replaced with a number >= 1.  Larger numbers will display more output
-* -D str : This option send the program output into a subdirectory with the name of str.
-
+* -D str : This option send the program output into a subdirectory with the name of str
+* -C "Options" : This option turns on the program's context.  See below for a more detailed discussion of this.
+* -O dir_name : This option allows you to specify the PETSc solver options used in the simulation.  dir_name should be replaced with the directory and name of the petsc options file 
 
