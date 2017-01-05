@@ -3,7 +3,11 @@ By default, HashDist builds the packages in the stack from source using a standa
 # Sources
 - https://dl.dropboxusercontent.com/u/26353144/hashdist_src/src
 
-You can use the source cache on **any** system, regardless of OS.
+You can use the source cache on **any** system, regardless of OS. The command to add it to your .hashdist/config.yaml is
+
+```
+hit remote add https://dl.dropboxusercontent.com/u/26353144/hashdist_src/src --objects="source"
+```
 
 # Binaries
 - https://dl.dropboxusercontent.com/u/26353144/hashdist_ubuntu_14_04
@@ -17,9 +21,15 @@ To use these build caches, check which version of Linux you have:
 lsb_release -a
 ```
 
-If it doesn't match an existing cache, post it on the proteus slack channel.
+If a cache exists for your OS, then add the remote:
 
-If your version of Linux has a cache, modify your `${HOME}/.hashdist/config.yaml` to add these remote mirrors. For example, on Ubuntu 16.10 your config.yaml might include the following sections:
+```
+hit remote add https://dl.dropboxusercontent.com/u/26353144/hashdist_ubuntu_16_10/bld --objects="build"
+```
+
+If a cache doesn't exist for your OS, post it on the proteus slack channel.
+
+If the `hit remote add` commands don't work, you can just modify your `${HOME}/.hashdist/config.yaml` to add these remote mirrors. For example, on Ubuntu 16.10 your config.yaml might include the following sections:
 
 ```
 build_stores:
@@ -32,3 +42,7 @@ source_caches:
  - dir: ./src
  - url: https://dl.dropboxusercontent.com/u/26353144/hashdist_src/src
 ```
+
+# Adding a remote cache
+
+The sections above describe
