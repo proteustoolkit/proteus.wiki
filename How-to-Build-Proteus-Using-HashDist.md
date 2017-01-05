@@ -1,8 +1,6 @@
-The Proteus build process is now integrated with HashDist for simpler isolated installations.
+While Proteus is a python package, it has an extensive set of dependencies (the software "stack"), which we manage with a tool called [Hashdist](https://github.com/hashdist/hashdist). You will need the following software installed to build the stack.
 
-You will need the following software installed:
-
-* A complete compiler set, with access to C, C++, and Fortran compilers
+* A complete compiler set: C, C++, and Fortran
 * Git
 * Python
 * Make
@@ -26,8 +24,24 @@ The Proteus developers regularly test master against OS X and Linux before issui
 
 ```{bash}
 cd proteus
-make 
-make check
+make develop
+make test
+```
+
+### Installing the Jupyter notebook environment
+
+For convenience, there is a makefile target that installs the jupyter notebook and many additional tools, such as ipython widgets and parallel support:
+
+```
+make jupyter
+```
+
+### Updating to the stack and HashDist commits
+
+Occasionally it is necessary to update your stack. Each commit of Proteus references a specific commit of the stack, which is stored in .hashstack_default as well as a commit of the HashDist tool in .hashdist_default. You only need to sync your build with these versions if you are getting errors building or running proteus resulting from API changes in the stack. To update to these default commits do
+
+```
+make default_stack
 ```
 
 ### Installing on Cygwin
@@ -37,8 +51,8 @@ We don't test as regularly on Cygwin.  It is usually safe to just use master, bu
 ```{bash}
 cd proteus
 git checkout stable/cygwin
-make 
-make check
+make develop
+make test
 ```
 
 #### Updating Cygwin
@@ -64,8 +78,13 @@ It is also difficult to test our builds regularly on Garnet, so we recommend usi
 cd proteus
 git checkout stable/garnet
 export PROTEUS_ARCH='garnet.gnu'
-make 
-make check
+make develop
+```
+
+In an interactive batch job (i.e. a compute node) you can do
+
+```
+make test
 ```
 
 Note that on Garnet you will need to manually update your branches.
@@ -75,8 +94,8 @@ Note that on Garnet you will need to manually update your branches.
 ```{bash}
 cd proteus
 export PROTEUS_ARCH='stampede.gnu'
-make 
-make check
+make develop 
+make test
 ```
 
 To run Proteus after installation, you must load some modules and set up your environment properly:
