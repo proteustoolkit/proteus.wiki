@@ -5,6 +5,10 @@ By default, HashDist builds the packages in the stack from source using a standa
 Try getting this package:
 ```
 $ wget https://dl.dropboxusercontent.com/u/26353144/hashdist_src/src/packs/tar.gz/zvsshm3k3qluzqinksyrspvwe22cnbqj
+```
+
+You should get something like this:
+```
 --2017-01-11 09:34:42--  https://dl.dropboxusercontent.com/u/26353144/hashdist_src/src/packs/tar.gz/zvsshm3k3qluzqinksyrspvwe22cnbqj
 Resolving dl.dropboxusercontent.com (dl.dropboxusercontent.com)... 45.58.75.133
 Connecting to dl.dropboxusercontent.com (dl.dropboxusercontent.com)|45.58.75.133|:443... connected.
@@ -18,7 +22,7 @@ zvsshm3k3qluzqinksy 100%[===================>] 228.84K  --.-KB/s    in 0.1s
 ```
 
 # Sources
-- https://dl.dropboxusercontent.com/u/26353144/hashdist_src/src
+- https://dl.dropboxusercontent.com/u/26353144/hashdist_src
 
 You can use the source cache on **any** system, regardless of OS. The command to add it to your .hashdist/config.yaml is
 
