@@ -1,12 +1,29 @@
 By default, HashDist builds the packages in the stack from source using a standard location of the package (e.g. the package's "download" URL). On any given day, it's likely that at least one website will be down, so it's convenient to have a backup source of packages, which HashDist supports. Additionally, the version of HashDist we use in Proteus supports relocatable binaries, which means you can configure HashDist to retrieve pre-built packages from remote caches. The following remote caches are currently available (**note:** you can't browse these mirrors, HashDist can only retrieve existing packages from them)
 
+# Test that your network can reach the mirrors:
+
+Try getting this package:
+```
+$ wget https://dl.dropboxusercontent.com/u/26353144/hashdist_src/src/packs/tar.gz/zvsshm3k3qluzqinksyrspvwe22cnbqj
+--2017-01-11 09:34:42--  https://dl.dropboxusercontent.com/u/26353144/hashdist_src/src/packs/tar.gz/zvsshm3k3qluzqinksyrspvwe22cnbqj
+Resolving dl.dropboxusercontent.com (dl.dropboxusercontent.com)... 45.58.75.133
+Connecting to dl.dropboxusercontent.com (dl.dropboxusercontent.com)|45.58.75.133|:443... connected.
+HTTP request sent, awaiting response... 200 OK
+Length: 234332 (229K) [application/octet-stream]
+Saving to: ‘zvsshm3k3qluzqinksyrspvwe22cnbqj’
+
+zvsshm3k3qluzqinksy 100%[===================>] 228.84K  --.-KB/s    in 0.1s    
+
+2017-01-11 09:34:43 (1.76 MB/s) - ‘zvsshm3k3qluzqinksyrspvwe22cnbqj’ saved [234332/234332]
+```
+
 # Sources
 - https://dl.dropboxusercontent.com/u/26353144/hashdist_src/src
 
 You can use the source cache on **any** system, regardless of OS. The command to add it to your .hashdist/config.yaml is
 
 ```
-hit remote add https://dl.dropboxusercontent.com/u/26353144/hashdist_src/src --objects="source"
+hit remote add https://dl.dropboxusercontent.com/u/26353144/hashdist_src --objects="source"
 ```
 
 # Binaries
@@ -25,7 +42,7 @@ lsb_release -a
 If a cache exists for your OS, then add the remote:
 
 ```
-hit remote add https://dl.dropboxusercontent.com/u/26353144/hashdist_ubuntu_16_10/bld --objects="build"
+hit remote add https://dl.dropboxusercontent.com/u/26353144/hashdist_ubuntu_16_10 --objects="build"
 ```
 
 If a cache doesn't exist for your OS, post it on the proteus slack channel.
