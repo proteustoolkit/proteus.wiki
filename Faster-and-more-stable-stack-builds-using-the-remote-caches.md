@@ -51,7 +51,7 @@ hit remote add https://dl.dropboxusercontent.com/u/26353144/hashdist_ubuntu_16_1
 
 If a cache doesn't exist for your OS, post it on the proteus slack channel.
 
-If the `hit remote add` commands don't work, you can just modify your `${HOME}/.hashdist/config.yaml` to add these remote mirrors. For example, on Ubuntu 16.10 your config.yaml might include the following sections:
+If the `hit remote add` commands don't work, you can just modify your `${HOME}/.hashdist/config.yaml` to add these remote mirrors. For example, on Ubuntu 16.10 your config.yaml might include the following sections (**note the trailing `/src` or `/bld` added to the mirror path:
 
 ```
 build_stores:
