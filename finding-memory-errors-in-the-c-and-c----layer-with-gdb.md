@@ -54,3 +54,37 @@ partitionElements (mesh=..., nElements_overlap=1) at proteus/flcbdfWrappersModul
 (gdb) print edge_old
 $1 = 1440817968
 ```
+
+# Debugging a case/simulation
+
+If you need to debug a case that is initiated through the parun script file, you can instead attach gdb at a at specific points when C-code is executed. To do this, you need to first compile Proteus without any of the optimization flags for the C-compiler. In setup.py, you need to have the following prior to the setup() call:
+```
+cv["CFLAGS"] = cv["CFLAGS"].replace("-O3","")
+cv["CFLAGS"] = cv["CFLAGS"].replace("-O2","")
+```
+By default, recent versions of gcc will output debug information in the DWARF4 format. It is possible that your version of gdb cannot read the information in which case you will get an error message like:
+
+```
+No symbol "x" in current context
+```
+You can then change the debug information format to DWARF2 or DWARF3:
+```
+cv["CFLAGS"] = cv["CFLAGS"].replace("-O2","-gdwarf-3")
+```
+
+Next, you need to force Proteus to wait at a specific point in the C-code. You can add the following which causes the run to wait until the user hits "Enter":
+```
+  printf("TIME TO ATTACH GDB\n");
+  getchar();
+```
+Recompile the code and run the case/simulation.  
+You now need the process ID associated with this simulation which you can extract with:
+```
+ps ax | grep parun
+```
+The above command should yield two results, the first being the process ID associated with the run and the second being the process ID associated with ```grep```.
+
+Now you can launch gdb in a separate terminal and attach the process:
+```
+ (gdb) attach PROCESS_ID
+```    
