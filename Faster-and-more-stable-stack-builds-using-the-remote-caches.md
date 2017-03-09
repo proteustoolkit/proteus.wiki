@@ -34,7 +34,7 @@ hit remote add https://dl.dropboxusercontent.com/u/26353144/hashdist_src --objec
 - https://dl.dropboxusercontent.com/u/26353144/hashdist_ubuntu_14_04
 - https://dl.dropboxusercontent.com/u/26353144/hashdist_ubuntu_16_04
 - https://dl.dropboxusercontent.com/u/26353144/hashdist_ubuntu_16_10
-- https://dl.dropboxusercontent.com/u/26353144/hashdist_debian_jessie
+- https://dl.dropboxusercontent.com/u/26353144/hashdist_jessie
 - https://dl.dropboxusercontent.com/u/26353144/hashdist_copper
 
 To use these build caches, check which version of Linux you have:
