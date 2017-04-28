@@ -18,7 +18,7 @@ At this point, your Docker container should be running and open in a familiar ba
 
 Finally you need to pull and install Proteus.  First find an appropriate directory (I like `/home/travis/`) and then run `git clone https://github.com/erdc-cm/proteus.git`.   
 
-To install Proteus in the container, you will want to follow the commands outlined in the hidden `.travis.yml` file that lives in the main Proteus directory.  I would recommend opening `.travis.yml` somewhere that you can easily access it, then install `gfortran`, `libffi-dev`, `libssl-dev` and `python-lzma` and finally run the commands verbatim under the `before_install` and `install` headers.
+To install Proteus in the container, you will want to follow the commands outlined in the hidden `.travis.yml` file that lives in the main Proteus directory.  I would recommend opening `.travis.yml` somewhere that you can easily access it, then install `gfortran`, `libffi-dev`, `libssl-dev` and `python-lzma` and finally run the commands under the `before_install` and `install` headers verbatim.
 
 ### Step 5 - Debug!
 
