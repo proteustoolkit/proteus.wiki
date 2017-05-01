@@ -10,7 +10,7 @@ Once you have the tag name, you can pull the Docker image with the command `dock
 
 ### Step 3 - Create a Docker Container
 
-Now that you have your Docker image, you will need to run the command `docker run -it travisci/ci-garnet:packer-1490989530` to build a container.  
+Now that you have your Docker image, you will need to run the command `docker run -it travisci/ci-garnet:packer-1490989530 /bin/bash` to build a container.  
 
 At this point, your Docker container should be running and open in a familiar bash shell.
 
