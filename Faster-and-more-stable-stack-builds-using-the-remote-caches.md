@@ -4,38 +4,33 @@ By default, HashDist builds the packages in the stack from source using a standa
 
 Try getting this package:
 ```
-$ wget https://dl.dropboxusercontent.com/u/26353144/hashdist_src/src/packs/tar.gz/zvsshm3k3qluzqinksyrspvwe22cnbqj
+$ wget  http://192.237.213.149/hashdist_src/src/packs/tar.gz/zvsshm3k3qluzqinksyrspvwe22cnbqj
 ```
 
 You should get something like this:
 ```
---2017-01-11 09:34:42--  https://dl.dropboxusercontent.com/u/26353144/hashdist_src/src/packs/tar.gz/zvsshm3k3qluzqinksyrspvwe22cnbqj
-Resolving dl.dropboxusercontent.com (dl.dropboxusercontent.com)... 45.58.75.133
-Connecting to dl.dropboxusercontent.com (dl.dropboxusercontent.com)|45.58.75.133|:443... connected.
+--2017-09-25 11:44:54--  http://192.237.213.149/hashdist_src/src/packs/tar.gz/zvsshm3k3qluzqinksyrspvwe22cnbqj
+Connecting to 192.237.213.149:80... connected.
 HTTP request sent, awaiting response... 200 OK
-Length: 234332 (229K) [application/octet-stream]
+Length: 234332 (229K)
 Saving to: ‘zvsshm3k3qluzqinksyrspvwe22cnbqj’
 
-zvsshm3k3qluzqinksy 100%[===================>] 228.84K  --.-KB/s    in 0.1s    
+zvsshm3k3qluzqinksyrspvwe22cnbqj           100%[=====================================================================================>] 228.84K   629KB/s    in 0.4s    
 
-2017-01-11 09:34:43 (1.76 MB/s) - ‘zvsshm3k3qluzqinksyrspvwe22cnbqj’ saved [234332/234332]
+2017-09-25 11:44:55 (629 KB/s) - ‘zvsshm3k3qluzqinksyrspvwe22cnbqj’ saved [234332/234332]
 ```
 
 # Sources
-- https://dl.dropboxusercontent.com/u/26353144/hashdist_src
+- http://192.237.213.149/hashdist_src
 
 You can use the source cache on **any** system, regardless of OS. The command to add it to your .hashdist/config.yaml is
 
 ```
-hit remote add https://dl.dropboxusercontent.com/u/26353144/hashdist_src --objects="source"
+hit remote add http://192.237.213.149/hashdist_src --objects="source"
 ```
 
 # Binaries
-- https://dl.dropboxusercontent.com/u/26353144/hashdist_ubuntu_14_04
-- https://dl.dropboxusercontent.com/u/26353144/hashdist_ubuntu_16_04
-- https://dl.dropboxusercontent.com/u/26353144/hashdist_ubuntu_16_10
-- https://dl.dropboxusercontent.com/u/26353144/hashdist_jessie
-- https://dl.dropboxusercontent.com/u/26353144/hashdist_copper
+- http://192.237.213.149/hashdist_ubuntu_14_04
 
 To use these build caches, check which version of Linux you have:
 
@@ -46,7 +41,7 @@ lsb_release -a
 If a cache exists for your OS, then add the remote:
 
 ```
-hit remote add https://dl.dropboxusercontent.com/u/26353144/hashdist_ubuntu_16_10 --objects="build"
+hit remote add http://192.237.213.149/hashdist_ubuntu_16_10 --objects="build"
 ```
 
 If a cache doesn't exist for your OS, post it on the proteus slack channel.
@@ -56,13 +51,13 @@ If the `hit remote add` commands don't work, you can just modify your `${HOME}/.
 ```
 build_stores:
  - dir: ./bld
- - url: https://dl.dropboxusercontent.com/u/26353144/hashdist_ubuntu_16_10/bld
+ - url: http://192.237.213.149/hashdist_ubuntu_14_04/bld
 ```
 
 ```
 source_caches:
  - dir: ./src
- - url: https://dl.dropboxusercontent.com/u/26353144/hashdist_src/src
+ - url: http://192.237.213.149/hashdist_src/src
 ```
 
 # Adding a remote cache
