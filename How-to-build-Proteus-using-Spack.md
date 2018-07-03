@@ -66,6 +66,13 @@ spack load curl
   
 spack find # lists all packages successfully installed in this repo
 ```
+
+Appending `%gcc@7.3.0` (or your preferred compiler) to each `spack install` command is a pain. Spack allows us to set a default compiler for its installation process. Create a file named `packages.yaml` in your `$HOME/.spack` directory with the following contents:
+```
+packages:
+  all:
+    compiler: [gcc@7.3.0]
+```
 At this point, you should be ready to start installing Proteus via Spack. 
 
 ## 3. Install the stack packages required by Proteus
