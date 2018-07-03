@@ -28,7 +28,7 @@ Each Spack installation holds one software repo. Multiple Spack installations ar
 
 Follow the [compiler configuration](https://spack.readthedocs.io/en/latest/getting_started.html#compiler-configuration) section to find and add system compilers for use in the Spack build process. 
 
-If you are not happy with the available system compilers, you can easily [build your own](https://spack.readthedocs.io/en/latest/getting_started.html#build-your-own-compiler). I would suggest building new compilers with a separate Spack installation or repository, e.g. named `spack-system` or `spack-compilers`. By doing this, you can then access these disk-space hogs for other purposes besides building Proteus.
+If you are not happy with the available system compilers, you can easily [build your own](https://spack.readthedocs.io/en/latest/getting_started.html#build-your-own-compiler). I would suggest building new compilers with a separate Spack installation or repository, e.g. named `spack-system` or `spack-compilers`. By doing this, you can then access these disk-space-hog compilers for other purposes besides building Proteus.
 
 Old system compilers usually have old system binutils, which Spack does not like. So, it may be prudent to Spack install recent versions of binutils and curl into your `spack-system` repo. For example, if the command `spack -d fetch libelf` hangs or fails, then your system `curl` is too old for Spack usage. Another example is: if `spack install libelf` is giving link errors, then your `binutils` is probably too old and needs to be updated. 
 
