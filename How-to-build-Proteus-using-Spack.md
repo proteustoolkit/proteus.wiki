@@ -67,7 +67,7 @@ spack load curl
 spack find # lists all packages successfully installed in this repo
 ```
 
-Appending `%gcc@7.3.0` (or your preferred compiler) to each `spack install` command is a pain. Spack allows us to set a default compiler for its installation process. Create a file named `packages.yaml` in your `$HOME/.spack` directory with the following contents:
+Appending `%gcc@7.3.0` (or your preferred compiler) to each `spack install` command is a pain. Spack allows us to set a default compiler. To do this, create a file named `packages.yaml` in your `$HOME/.spack` directory with the following contents:
 ```
 packages:
   all:
