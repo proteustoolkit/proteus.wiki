@@ -26,7 +26,47 @@ Each Spack installation holds one software repo. Multiple Spack installations ar
 
 ## 2. Find usable system compilers, or install your own compilers via Spack
 
-Details coming soon.
+Follow the [compiler configuration](https://spack.readthedocs.io/en/latest/getting_started.html#compiler-configuration) section to find and add system compilers for use in the Spack build process. 
+
+If you are not happy with the available system compilers, you can easily [build your own](https://spack.readthedocs.io/en/latest/getting_started.html#build-your-own-compiler). I would suggest building new compilers with a separate Spack installation or repository, e.g. named `spack-system` or `spack-compilers`. By doing this, you can then access these disk-space hogs for other purposes besides building Proteus.
+
+Old system compilers usually have old system binutils, which Spack does not like. So, it may be prudent to Spack install recent versions of binutils and curl into your `spack-system` repo. For example, if the command `spack -d fetch libelf` hangs or fails, then your system `curl` is too old for Spack usage. Another example is: if `spack install libelf` is giving link errors, then your `binutils` is probably too old and needs to be updated. 
+
+Here is an example of building a custom compiler. My HPC development node had several compiler options, but I found that only gcc-4.4.7 was able to install Spack packages successfully. For instance, `spack install libelf %gcc@4.4.7` worked when other system compilers failed for various reasons. However, I need to build Proteus with a later version of gcc. With thr gcc-4.4.7 install success, I now had an option to install a base `spack-system` to my liking, namely, a gcc-7.3.0 environment. Below are the commands I used to install gcc-7.3.0 into my `spack-system` repo along with compatible up-to-date system utilities. 
+
+```{bash}
+# install spack
+git clone https://github.com/spack/spack.git spack-system
+cd spack-system
+export SPACK_ROOT=/<path...>/spack-system
+source $SPACK_ROOT/share/spack/setup-env.sh
+which spack
+
+# install compilers
+spack compiler find
+spack compilers
+# Experiment with different system compilers to install libelf.
+spack install libelf %gcc@4.4.7 # this worked
+
+# if you are happy with a system compiler, skip the remaining steps
+
+# install a custom compiler
+spack install gcc@7.3.0 %gcc@4.4.7
+spack load gcc@7.3.0
+spack compiler find
+
+# install system utilities
+# my system /usr/local/ld was not linking properly, so update binutils
+spack install binutils %gcc@7.3.0
+spack load binutils  # this is the Spack version of the 'module load' command
+
+# my system curl was not fetching some archives properly, so update curl
+spack install curl %gcc@7.3.0
+spack load curl
+  
+spack find # lists all packages successfully installed in this repo
+```
+At this point, you should be ready to start installing Proteus via Spack. 
 
 ## 3. Install the stack packages required by Proteus
 
