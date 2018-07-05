@@ -26,15 +26,15 @@ After executing certain Spack commands, Spack will eventually create and populat
 
 Each Spack installation holds one software repo. Multiple Spack installations are required if, for whatever reasons, you wish to have multiple separate software stacks. Yet, a single Spack installation can accommodate many compiler and software option variants. See the [Variants](https://spack.readthedocs.io/en/latest/basic_usage.html#variants) subsection in the Spack [basic usage](https://spack.readthedocs.io/en/latest/basic_usage.html) page.
 
-## 2. Find usable system compilers, or install your own compilers via Spack
+## 2. Find suitable system compilers, or install your own compilers via Spack
 
 Follow the [compiler configuration](https://spack.readthedocs.io/en/latest/getting_started.html#compiler-configuration) section to find and add system compilers for use in the Spack build process. 
 
-If you are not happy with the available system compilers, you can easily [build your own](https://spack.readthedocs.io/en/latest/getting_started.html#build-your-own-compiler). I would suggest building new compilers with a separate Spack installation or repository, e.g. named `spack-system` or `spack-compilers`. By doing this, you can then access these disk-space-hog compilers for other purposes besides building Proteus.
+If you are not satisfied with the available system compilers, you can easily [build your own](https://spack.readthedocs.io/en/latest/getting_started.html#build-your-own-compiler). I would suggest building new compilers with a separate Spack installation or repository, e.g. named `spack-system` or `spack-compilers`. By doing this, you can then access these disk-space-hog compilers for other purposes besides building Proteus.
 
-Old system compilers usually have old system binutils, which Spack does not like. So, it may be prudent to Spack install recent versions of binutils and curl into your `spack-system` repo. For example, if the command `spack -d fetch libelf` hangs or fails, then your system `curl` is too old for Spack usage. Another example is: if `spack install libelf` is giving link errors, then your `binutils` is probably too old and needs to be updated. 
+Old system compilers usually have old system binutils, which Spack does not like. So, it may be needed to use Spack to install recent versions of binutils and curl into your `spack-system` repo. For example, if the command `spack -d fetch libelf` hangs or fails, then your system `curl` is too old for Spack usage. Another example is: if `spack install libelf` is giving link errors, then your `binutils` is probably too old and needs to be updated. 
 
-Here is an example of building a custom compiler. My HPC development node had several compiler options, but I found that only gcc-4.4.7 was able to install Spack packages successfully. For instance, `spack install libelf %gcc@4.4.7` worked when other system compilers failed for various reasons. However, Proteus needs a later version of gcc. With the gcc-4.4.7 install success, I now had an option to install a base `spack-system` of my preference, namely, a gcc-7.3.0 environment. Below are the commands I used to install gcc-7.3.0 into my `spack-system` repo along with compatible up-to-date system utilities. 
+Here is an example of building a custom compiler. My HPC development node had several compiler options, but I found that only gcc-4.4.7 was able to install Spack packages successfully. For instance, `spack install libelf %gcc@4.4.7` worked when other system compilers failed for various reasons. However, Proteus needs a later version of gcc. After finding a Spack-compatible compiler, I now had an option to install a base `spack-system` of my preference, namely, a gcc-7.3.0 environment. Below are the commands I used to install gcc-7.3.0 into my `spack-system` repo along with compatible up-to-date system utilities. 
 
 ```{bash}
 # install spack
@@ -54,13 +54,13 @@ spack install libelf %gcc@4.4.7 # this worked
 
 # install a custom compiler
 spack install gcc@7.3.0 %gcc@4.4.7
-spack load gcc@7.3.0
+spack load gcc@7.3.0 # this is the Spack version of the 'module load' command
 spack compiler find
 
 # install system utilities
 # my system /usr/local/ld was not linking properly, so update binutils
 spack install binutils %gcc@7.3.0
-spack load binutils  # this is the Spack version of the 'module load' command
+spack load binutils 
 
 # my system curl was not fetching some archives properly, so update curl
 spack install curl %gcc@7.3.0
@@ -79,11 +79,29 @@ At this point, you should be ready to start installing Proteus via Spack.
 
 ## 3. What if my host node has no internet access?
 
-The host node should have secure shell access (`ssh`, `scp`, etc). Spack and Proteus will need to be installed using tarballs and Spack [Mirrors](https://spack.readthedocs.io/en/latest/mirrors.html).
+The host node should have secure shell access (`ssh`, `scp`, etc). Spack and Proteus will need to be installed using tarballs and Spack [Mirrors](https://spack.readthedocs.io/en/latest/mirrors.html). Below are two options of how to repeat steps 1 and 2 above on a machine without internet access.
 
-Here is an example of repeating steps 1 and 2 on a machine without internet access.
+**Option 1. The hard way: Creating tarballs from a machine with internet access** 
 
-Details coming soon. 
+Download an archive of Spack from github, or work through step 1 above on a machine having internet access and zip up the `$SPACK_ROOT` directory into an archive. `scp` this archive to the host node. 
+
+After setting up a Spack installation on the machine having internet access, and work through step 2 above. Spack will cache each of the downloaded packages into the `$SPACK_ROOT/var/spack/cache` directory. Archive this cache directory, and `scp` it to the host node.
+
+On the host node, unarchive the Spack tarball and set it up according to step 1. Unarchive the cache tarball into some directory, e.g., `$SPACK_ROOT/thirdparty`, and create the file `$HOME/.spack/mirrors.yaml` with the contents
+```
+mirrors:
+  local_filesystem: file:///work/user/proteus/1.4/thirdparty/
+```
+Now, work through step 2 on the host node, and Spack should locate the required packages in your local filesystem mirror directory.
+
+**Option 2. The easy way: Grab tarballs from a remote site**
+
+This approach has certain guarentees that your installed packages are consistent and vetted by Proteus maintainers. Get the archives:
+```
+$ wget http://192.237.213.149/spack_src/spack.tar.gz
+$ wget http://192.237.213.149/spack_src/spack-system.tar.gz
+```
+`scp` these archives to the host node, and follow the last half of directions from Option 1 above. 
 
 ## 4. Install the stack packages required by Proteus
 
