@@ -98,8 +98,8 @@ Now, work through step 2 on the host node, and Spack should locate the required 
 
 This approach has certain guarentees that your installed packages are consistent and vetted by Proteus maintainers. Get the archives:
 ```
-$ wget http://192.237.213.149/spack_src/spack.tar.gz
-$ wget http://192.237.213.149/spack_src/spack-system.tar.gz
+$ wget http://192.237.213.149/spack_src/1.4/spack.tar.gz
+$ wget http://192.237.213.149/spack_src/1.4/spack-system.tar.gz
 ```
 `scp` these archives to the host node, and follow the last half of directions from Option 1 above. 
 
