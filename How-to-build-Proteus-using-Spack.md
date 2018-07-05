@@ -4,7 +4,9 @@ These are the steps required to build Proteus using the [Spack](https://spack.io
 
 Spack works only on Linux and MacOS platforms. Windows is [not supported](https://github.com/spack/spack/issues/1515).
 
-Ensure your system has the minimum [prerequisites](https://spack.readthedocs.io/en/latest/getting_started.html#prerequisites). Follow the instructions in the Spack [documentation](https://spack.readthedocs.io), specifically the [installation](https://spack.readthedocs.io/en/latest/getting_started.html#installation) page. 
+Before installing Spack, make sure your system supports [Environment Modules](http://modules.sourceforge.net/) package. It can be easily [installed](https://modules.readthedocs.io/en/stable/INSTALL.html).
+
+Ensure your system has the minimum Spack [prerequisites](https://spack.readthedocs.io/en/latest/getting_started.html#prerequisites). Follow the instructions in the Spack [documentation](https://spack.readthedocs.io), specifically the [installation](https://spack.readthedocs.io/en/latest/getting_started.html#installation) page. 
 
 Use Spack's shell support:
 ```{bash}
@@ -18,7 +20,7 @@ $ source $SPACK_ROOT/share/spack/setup-env.csh
 ```
 Confirm that `which spack` finds the Spack Python script executable.
 
-Note that the filesystem that contains your Spack repo must be [flock](https://en.wikipedia.org/wiki/file_locking) enabled, otherwise Spack will throw file-lock errors and be usable on your system. After Spack installation, test if the `spack find` command throws a flock error. Before any package installations, a successful `spack find` will return the message: `==> 0 installed packages`.
+Note that the filesystem that contains your Spack repo must be [flock](https://en.wikipedia.org/wiki/file_locking) enabled, otherwise Spack will throw file-lock errors and be usable on your system. After Spack installation, test if the command `spack find` throws a flock error. Before any package installations, a successful `spack find` will return the message: `==> 0 installed packages`.
 
 After executing certain Spack commands, Spack will eventually create and populate a `$HOME/.spack` directory in which Spack behavior can be modified by editing existing files there or adding new ones. 
 
@@ -32,7 +34,7 @@ If you are not happy with the available system compilers, you can easily [build 
 
 Old system compilers usually have old system binutils, which Spack does not like. So, it may be prudent to Spack install recent versions of binutils and curl into your `spack-system` repo. For example, if the command `spack -d fetch libelf` hangs or fails, then your system `curl` is too old for Spack usage. Another example is: if `spack install libelf` is giving link errors, then your `binutils` is probably too old and needs to be updated. 
 
-Here is an example of building a custom compiler. My HPC development node had several compiler options, but I found that only gcc-4.4.7 was able to install Spack packages successfully. For instance, `spack install libelf %gcc@4.4.7` worked when other system compilers failed for various reasons. However, I need to build Proteus with a later version of gcc. With the gcc-4.4.7 install success, I now had an option to install a base `spack-system` of my preference, namely, a gcc-7.3.0 environment. Below are the commands I used to install gcc-7.3.0 into my `spack-system` repo along with compatible up-to-date system utilities. 
+Here is an example of building a custom compiler. My HPC development node had several compiler options, but I found that only gcc-4.4.7 was able to install Spack packages successfully. For instance, `spack install libelf %gcc@4.4.7` worked when other system compilers failed for various reasons. However, Proteus needs a later version of gcc. With the gcc-4.4.7 install success, I now had an option to install a base `spack-system` of my preference, namely, a gcc-7.3.0 environment. Below are the commands I used to install gcc-7.3.0 into my `spack-system` repo along with compatible up-to-date system utilities. 
 
 ```{bash}
 # install spack
@@ -67,7 +69,7 @@ spack load curl
 spack find # lists all packages successfully installed in this repo
 ```
 
-Appending `%gcc@7.3.0` (or your preferred compiler) to each `spack install` command is a pain. Spack allows us to set a default compiler. To do this, create a file named `packages.yaml` in your `$HOME/.spack` directory with the following contents:
+Appending `%gcc@7.3.0` (or your preferred compiler) to each `spack install` command is a pain. Spack allows one to set a default compiler. To do this, create the file `$HOME/.spack/packages.yaml` with the following contents:
 ```
 packages:
   all:
@@ -75,10 +77,18 @@ packages:
 ```
 At this point, you should be ready to start installing Proteus via Spack. 
 
-## 3. Install the stack packages required by Proteus
+## 3. What if my host node has no internet access?
+
+The host node should have secure shell access (`ssh`, `scp`, etc). Spack and Proteus will need to be installed using tarballs and Spack [Mirrors](https://spack.readthedocs.io/en/latest/mirrors.html).
+
+Here is an example of repeating steps 1 and 2 on a machine without internet access.
+
+Details coming soon. 
+
+## 4. Install the stack packages required by Proteus
 
 Details coming soon.
 
-## 4. Install Proteus via a Spack package
+## 5. Install Proteus via a Spack package
 
 Details coming soon. 
