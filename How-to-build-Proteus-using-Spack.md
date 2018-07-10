@@ -90,7 +90,7 @@ After setting up a Spack installation on the machine having internet access, and
 On the host node, unarchive the Spack tarball and set it up according to step 1. Unarchive the cache tarball into some directory, e.g., `$SPACK_ROOT/thirdparty`, and create the file `$HOME/.spack/mirrors.yaml` with the contents
 ```
 mirrors:
-  local_filesystem: file:///work/user/spack-system/thirdparty/ # or whatever your path is
+  local_filesystem: file:///work/user/spack-system/thirdparty/ # i.e., path to $SPACK_ROOT/thirdparty
 ```
 Now, work through step 2 on the host node, and Spack should locate the required packages in your local filesystem mirror directory.
 
@@ -132,7 +132,7 @@ $ tar xfv thirdparty-proteus-stack-sources.tar.gz
 Create or modify the file `$HOME/.spack/mirrors.yaml` with the contents
 ```
 mirrors:
-  local_filesystem: file:///work/user/proteus-stack/thirdparty/ # or whatever your path is
+  local_filesystem: file:///work/user/proteus-stack/thirdparty/ # i.e., path to $SPACK_ROOT/thirdparty
 ```
 
 Then, install the packages required by Proteus:
