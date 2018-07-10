@@ -111,7 +111,9 @@ Follow Step 1 above, but name your Spack repo `proteus-stack`. The `spack find` 
 
 **Step 4b. Setup your preferred compilers**
 
-If you are using system compilers, something as simple as `module load <your_preferred_system_compiler>` should suffice. If you have installed custom compilers, then you should setup a script file `setup-compilers.sh` with the following contents:
+If you are using system compilers, something as simple as `module load <your_preferred_system_compiler>` should suffice. 
+
+If you have installed custom compilers, then you should setup a script file `setup-compilers.sh` with the following contents:
 
 ```
 details coming
