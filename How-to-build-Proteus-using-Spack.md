@@ -90,13 +90,13 @@ After setting up a Spack installation on the machine having internet access, and
 On the host node, unarchive the Spack tarball and set it up according to step 1. Unarchive the cache tarball into some directory, e.g., `$SPACK_ROOT/thirdparty`, and create the file `$HOME/.spack/mirrors.yaml` with the contents
 ```
 mirrors:
-  local_filesystem: file:///work/user/proteus/1.4/thirdparty/
+  local_filesystem: file:///work/user/spack-system/thirdparty/ # or whatever your path is
 ```
 Now, work through step 2 on the host node, and Spack should locate the required packages in your local filesystem mirror directory.
 
 **Option 2. The easy way: Grab tarballs from a remote site**
 
-This approach has certain guarentees that your installed packages are consistent and vetted by Proteus maintainers. Get the archives:
+This approach has certain guarantees that your installed packages are consistent and vetted by Proteus maintainers. Get the archives:
 ```
 $ wget http://192.237.213.149/spack_src/1.4/spack.tar.gz
 $ wget http://192.237.213.149/spack_src/1.4/spack-system.tar.gz
@@ -105,7 +105,48 @@ $ wget http://192.237.213.149/spack_src/1.4/spack-system.tar.gz
 
 ## 4. Install the stack packages required by Proteus
 
-Details coming soon.
+**Step 4a. Setup a new Spack repo**
+
+Follow Step 1 above, but name your Spack repo `proteus-stack`. The `spack find` command should return the message: `==> 0 installed packages`.
+
+**Step 4b. Setup your preferred compilers**
+
+If you are using system compilers, something as simple as `module load <your_preferred_system_compiler>` should suffice. If you have installed custom compilers, then you should setup a script file `setup-compilers.sh` with the following contents:
+
+```
+details coming
+```
+
+Then, `source setup-compilers.sh`, and check that the compiler is properly set, e.g., `gcc --version`.
+
+**Step 4c. Install the Proteus stack -- the remote-tarball way**
+
+Inside the `proteus-stack` repo:
+
+```
+$ wget http://192.237.213.149/spack_src/1.4/spack-packages.tar.gz
+$ wget http://192.237.213.149/spack_src/1.4/thirdparty-proteus-stack-sources.tar.gz
+$ tar xfv spack-packages.tar.gz
+$ tar xfv thirdparty-proteus-stack-sources.tar.gz
+```
+Create or modify the file `$HOME/.spack/mirrors.yaml` with the contents
+```
+mirrors:
+  local_filesystem: file:///work/user/proteus-stack/thirdparty/ # or whatever your path is
+```
+
+Then, install the packages required by Proteus:
+
+```
+$ spack spec proteus-stack # just to ensure things are working
+$ spack install proteus-stack
+# ... The build should take several hours.
+$ spack find # to see which packages have been installed
+```
+
+**Alternate Step 4c. Install the Proteus stack -- the fetch-latest-packages-from-the-internet way**
+
+Details coming soon. 
 
 ## 5. Install Proteus via a Spack package
 
