@@ -81,27 +81,35 @@ At this point, you should be ready to start installing Proteus via Spack.
 
 The host node should have secure shell access (`ssh`, `scp`, etc). Spack and Proteus will need to be installed using tarballs and Spack [Mirrors](https://spack.readthedocs.io/en/latest/mirrors.html). Below are two options of how to repeat steps 1 and 2 above on a machine without internet access.
 
-**Option 1. The hard way: Creating tarballs from a machine with internet access** 
+**Step 3a. Option 1. Creating tarballs from a machine with internet access** 
 
 Download an archive of Spack from github, or work through step 1 above on a machine having internet access and zip up the `$SPACK_ROOT` directory into an archive. `scp` this archive to the host node. 
 
 After setting up a Spack installation on the machine having internet access, and work through step 2 above. Spack will cache each of the downloaded packages into the `$SPACK_ROOT/var/spack/cache` directory. Archive this cache directory, and `scp` it to the host node.
 
-On the host node, unarchive the Spack tarball and set it up according to step 1. Unarchive the cache tarball into some directory, e.g., `$SPACK_ROOT/thirdparty`, and create the file `$HOME/.spack/mirrors.yaml` with the contents
-```
-mirrors:
-  local_filesystem: file:///work/user/spack-system/thirdparty/ # i.e., path to $SPACK_ROOT/thirdparty
-```
-Now, work through step 2 on the host node, and Spack should locate the required packages in your local filesystem mirror directory.
+Note this option will have issues if the `curl` on this machine is outdated and failing to download certain archives. Then, you can try the next option of using remote tarballs described in the next option. 
 
-**Option 2. The easy way: Grab tarballs from a remote site**
+**Step 3a. Option 2. Grab tarballs from a remote site**
 
 This approach has certain guarantees that your installed packages are consistent and vetted by Proteus maintainers. Get the archives:
 ```
 $ wget http://192.237.213.149/spack_src/1.4/spack.tar.gz
 $ wget http://192.237.213.149/spack_src/1.4/spack-system.tar.gz
 ```
-`scp` these archives to the host node, and follow the last half of directions from Option 1 above. 
+`scp` these archives to the host node, and follow the last half of directions from Step 3 Option 1 above. 
+
+**Step 3b. Build the packages**
+
+On the host node, unarchive the Spack tarball and set it up according to step 1 above. 
+
+Unarchive the cache/source-code tarball into some directory, e.g., `$SPACK_ROOT/thirdparty`, and create the file `$HOME/.spack/mirrors.yaml` with the contents
+```
+mirrors:
+  local_filesystem: file:///work/user/spack-system/thirdparty/ # i.e., path to $SPACK_ROOT/thirdparty
+```
+Now, work through step 2 above on the host node, and Spack should locate the required packages in your local filesystem mirror directory.
+
+Finish with `spack find` to show all the packages installed. 
 
 ## 4. Install the stack packages required by Proteus
 
