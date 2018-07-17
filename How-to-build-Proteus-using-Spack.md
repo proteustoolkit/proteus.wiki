@@ -127,7 +127,7 @@ If you have installed custom compilers, then you should setup a script file `set
 details coming
 ```
 
-Then, `source setup-compilers.sh`, and check that the compiler is properly set, e.g., `gcc --version`.
+Then, `source setup-compilers.sh`, and check that the compiler is properly set, e.g., `which gcc` , `gcc --version` , etc.
 
 **Step 4c. Install the Proteus stack -- the remote-tarball way**
 
