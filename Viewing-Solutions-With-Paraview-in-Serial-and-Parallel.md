@@ -28,4 +28,15 @@ In order to view large simulations, we can make use of a ParaView Server and per
 5.  Once you've set these parameters, you can hit `OK` at which point ParaView attempts to connect to the chosen machine, start a job, and load the same ParaView version as your local instance. Note, that means that the HPC machine has to have the same ParaView version on your local machine. If you're using downloaded binaries, you might wind up with a ParaView version like `5.3.0-RC2` but the HPC machines might have `5.3.0`. In this case, you need to modify the `.pvsc` file to ignore the additional `-RC2` string in your version. Within the `.pvsc` file, you will have references to `$PV_VERSION_FULL$`. You can, for example, substitute this variable with `$PV_VERSION$.$PV_VERSION_PATCH$` to eliminate the `-RC2` string. For more info on the version variables, you can look at the [ParaView Wiki](https://www.paraview.org/Wiki/ParaView:Server_Configuration).  Note : the ParaView versions available on the HPC  can be found in `/apps/DAAC/paraview`.
 6. A job will be queued on the HPC machine and once it starts, you will be able to open files within the ParaView GUI.
 
+# Tip
+
+You only need to login once to HPCMP in a single shell (for Yubikey users) if you modify your `.ssh/config` file with the following lines:
+
+```
+Host HPCMP.HPC.MIL
+  ControlPath ~/.ssh/%r@%h:%p
+  ControlMaster auto
+  ControlPersist 10m
+```
+You can add additional domains like `topaz` or `onyx` to directly `ssh` into those domains in a second shell after connecting once.
  
