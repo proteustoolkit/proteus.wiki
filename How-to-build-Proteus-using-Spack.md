@@ -1,5 +1,3 @@
-**These are the steps required to build Proteus using the [Spack](https://spack.io/) build tool. Spack has many similarities to HashDist.**
-
 ## Useful information before beginning
 
 **Warning:** This is a work in progress. Expect changes. We are in the final stages of testing. Files will be uploaded soon. 
