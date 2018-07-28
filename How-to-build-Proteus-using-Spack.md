@@ -32,7 +32,7 @@ rwxr-x--- user/group 1177 2018-07-28 13:15 spack-setup-2-transfer-archives.sh
 rwxr-x--- user/group 2153 2018-07-28 13:15 spack-setup-3-install-spack.sh
 ```
 
-## Step 2. Transfer the required archives to the target host.
+## Step 2. Transfer the required archives to the target host
 
 - Optionally, modify `spack-setup-1-names-proteus.sh` to reflect
 which specific archives you want to use and how to transfer them.
@@ -103,6 +103,8 @@ drwxr-x--- 4 user group  4096 Jul 28 11:55 python/
 
 **To rebuild this version of Proteus against a different Proteus stack:**
 
+`$ source <proteus_dir>/1-setup-proteus.sh`    # needed only once per session
+
 `$ ./make.sh clean`
 
 `$ <different_stack_dir>/scripts/0-build-proteus.sh` 
@@ -118,7 +120,7 @@ drwxr-x--- 4 user group  4096 Jul 28 11:55 python/
 `$ parun ...`
 
 
-## Appendix A: Finding compilers that may be able to install Spack packages 
+## Appendix A: Finding suitable compilers that install Spack packages 
 
 - In my limited experience, many compilers cannot fully install the Proteus stack. 
 
