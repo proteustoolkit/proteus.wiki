@@ -35,7 +35,9 @@ rwxr-x--- user/group 2153 2018-07-28 13:15 spack-setup-3-install-spack.sh
 ## Step 2. Transfer the required archives to the target host
 
 - Optionally, modify `spack-setup-1-names-proteus.sh` to reflect
-which specific archives you want to use and how to transfer them. By default, it will `wget` the archives from the `<url>` defined in Step 1. 
+which specific archives you want to transfer.
+- Optionally, modify `spack-setup-2-transfer-archives.sh` to reflect how to transfer them. 
+- By default, `wget` will retrieve all archives from the `<url>` defined in Step 1. 
 
 `$ ./spack-setup-2-transfer-archives.sh transfer`
 
