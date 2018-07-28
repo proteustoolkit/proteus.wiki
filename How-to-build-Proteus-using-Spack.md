@@ -1,163 +1,142 @@
-These are the steps required to build Proteus using the [Spack](https://spack.io/) build tool. Spack has many similarities to HashDist. 
+**These are the steps required to build Proteus using the [Spack](https://spack.io/) build tool. Spack has many similarities to HashDist.**
 
-## 1. Install Spack
+## Useful information before beginning
+
+**Warning:** This is a work in progress. Expect changes. We are in the final stages of testing. Files will be uploaded soon. 
 
 Spack works only on Linux and MacOS platforms. Windows is [not supported](https://github.com/spack/spack/issues/1515).
 
 Before installing Spack, make sure your system supports [Environment Modules](http://modules.sourceforge.net/) package. It can be easily [installed](https://modules.readthedocs.io/en/stable/INSTALL.html).
 
-Ensure your system has the minimum Spack [prerequisites](https://spack.readthedocs.io/en/latest/getting_started.html#prerequisites). Follow the instructions in the Spack [documentation](https://spack.readthedocs.io), specifically the [installation](https://spack.readthedocs.io/en/latest/getting_started.html#installation) page. 
+Ensure your system has the minimum Spack [prerequisites](https://spack.readthedocs.io/en/latest/getting_started.html#prerequisites). 
 
-Use Spack's shell support:
-```{bash}
-# For bash/zsh users
-$ export SPACK_ROOT=/path/to/spack
-$ . $SPACK_ROOT/share/spack/setup-env.sh
+## Install Proteus in Five Easy Steps
 
-# For tcsh or csh users (note you must set SPACK_ROOT)
-$ setenv SPACK_ROOT /path/to/spack
-$ source $SPACK_ROOT/share/spack/setup-env.csh
+The 5 steps involve only a total of 10 commands, 6 of which are standard Unix commands.
+
+The beauty of this approach is that only one Proteus stack is needed to support any number of independent Proteus builds (all on one computer system, of course). Also, if one has different variants of Proteus stacks, any Proteus installation can build against any Proteus stack at any time. Like the HashDist approach, there will be consistency in Proteus builds on any system. 
+
+Direct any questions to: greg.burgreen@msstate.edu
+
+## Step 1. Download the spack-setup.tar installation package
+
+`$ wget <url>/spack-setup.tar`
+
+where `<url>` = ftp://ftp.hpc.msstate.edu/outgoing/burgreen/spack-proteus/0.1/
+
+`$ tar xfv spack-setup.tar`
+
+- This will inflate to:
 ```
-Confirm that `which spack` finds the Spack Python script executable.
-
-Note that the filesystem that contains your Spack repo must be [flock](https://en.wikipedia.org/wiki/file_locking) enabled, otherwise Spack will throw file-lock errors and be usable on your system. After Spack installation, test if the command `spack find` throws a flock error. Before any package installations, a successful `spack find` will return the message: `==> 0 installed packages`.
-
-After executing certain Spack commands, Spack will eventually create and populate a `$HOME/.spack` directory in which Spack behavior can be modified by editing existing files there or adding new ones. 
-
-Each Spack installation holds one software repo. Multiple Spack installations are required if, for whatever reasons, you wish to have multiple separate software stacks. Yet, a single Spack installation can accommodate many compiler and software option variants. See the [Variants](https://spack.readthedocs.io/en/latest/basic_usage.html#variants) subsection in the Spack [basic usage](https://spack.readthedocs.io/en/latest/basic_usage.html) page.
-
-## 2. Find suitable system compilers, or install your own compilers via Spack
-
-Follow the [compiler configuration](https://spack.readthedocs.io/en/latest/getting_started.html#compiler-configuration) section to find and add system compilers for use in the Spack build process. 
-
-If you are not satisfied with the available system compilers, you can easily [build your own](https://spack.readthedocs.io/en/latest/getting_started.html#build-your-own-compiler). I would suggest building new compilers with a separate Spack installation or repository, e.g. named `spack-system` or `spack-compilers`. By doing this, you can then access these disk-space-hog compilers for other purposes besides building Proteus.
-
-Old system compilers usually have old system binutils, which Spack does not like. So, it may be needed to use Spack to install recent versions of binutils and curl into your `spack-system` repo. For example, if the command `spack -d fetch libelf` hangs or fails, then your system `curl` is too old for Spack usage. Another example is: if `spack install libelf` is giving link errors, then your `binutils` is probably too old and needs to be updated. 
-
-Here is an example of building a custom compiler. My HPC development node had several compiler options, but I found that only gcc-4.4.7 was able to install Spack packages successfully. For instance, `spack install libelf %gcc@4.4.7` worked when other system compilers failed for various reasons. However, Proteus needs a later version of gcc. After finding a Spack-compatible compiler, I now had an option to install a base `spack-system` of my preference, namely, a gcc-7.3.0 environment. Below are the commands I used to install gcc-7.3.0 into my `spack-system` repo along with compatible up-to-date system utilities. 
-
-```{bash}
-# install spack
-git clone https://github.com/spack/spack.git spack-system
-cd spack-system
-export SPACK_ROOT=/<path...>/spack-system
-source $SPACK_ROOT/share/spack/setup-env.sh
-which spack
-
-# install compilers
-spack compiler find
-spack compilers
-# Experiment with different system compilers to install libelf.
-spack install libelf %gcc@4.4.7 # this worked
-
-# if you are happy with a system compiler, skip the remaining steps
-
-# install a custom compiler
-spack install gcc@7.3.0 %gcc@4.4.7
-spack load gcc@7.3.0 # this is the Spack version of the 'module load' command
-spack compiler find
-
-# install system utilities
-# my system /usr/local/ld was not linking properly, so update binutils
-spack install binutils %gcc@7.3.0
-spack load binutils 
-
-# my system curl was not fetching some archives properly, so update curl
-spack install curl %gcc@7.3.0
-spack load curl
-  
-spack find # lists all packages successfully installed in this repo
+rw-r----- user/group 3020 2018-07-28 13:14 spack-setup-0-README.txt
+rwxr-x--- user/group  810 2018-07-28 13:14 spack-setup-1-names-proteus.sh
+rwxr-x--- user/group 1177 2018-07-28 13:15 spack-setup-2-transfer-archives.sh
+rwxr-x--- user/group 2153 2018-07-28 13:15 spack-setup-3-install-spack.sh
 ```
 
-Appending `%gcc@7.3.0` (or your preferred compiler) to each `spack install` command is a pain. Spack allows one to set a default compiler. To do this, create the file `$HOME/.spack/packages.yaml` with the following contents:
+## Step 2. Transfer the required archives to the target host.
+
+- Optionally, modify `spack-setup-1-names-proteus.sh` to reflect
+which specific archives you want to use and how to transfer them.
+
+`$ ./spack-setup-2-transfer-archives.sh transfer`
+
+- This will transfer 7 archive files:
 ```
-packages:
-  all:
-    compiler: [gcc@7.3.0]
-```
-At this point, you should be ready to start installing Proteus via Spack. 
-
-## 3. What if my host node has no internet access?
-
-The host node should have secure shell access (`ssh`, `scp`, etc). Spack and Proteus will need to be installed using tarballs and Spack [Mirrors](https://spack.readthedocs.io/en/latest/mirrors.html). Below are two options of how to repeat steps 1 and 2 above on a machine without internet access.
-
-**Step 3a. Option 1. Creating tarballs from a machine with internet access** 
-
-Download an archive of Spack from github, or work through step 1 above on a machine having internet access and zip up the `$SPACK_ROOT` directory into an archive. `scp` this archive to the host node. 
-
-After setting up a Spack installation on the machine having internet access, and work through step 2 above. Spack will cache each of the downloaded packages into the `$SPACK_ROOT/var/spack/cache` directory. Archive this cache directory, and `scp` it to the host node.
-
-Note this option will have issues if the `curl` on this machine is outdated and failing to download certain archives. Then, you can try the next option of using remote tarballs described in the next option. 
-
-**Step 3a. Option 2. Grab tarballs from a remote site**
-
-This approach has certain guarantees that your installed packages are consistent and vetted by Proteus maintainers. Get the archives:
-```
-$ wget http://192.237.213.149/spack_src/1.4/spack.tar.gz
-$ wget http://192.237.213.149/spack_src/1.4/spack-system.tar.gz
-```
-`scp` these archives to the host node, and follow the last half of directions from Step 3 Option 1 above. 
-
-**Step 3b. Build the packages**
-
-On the host node, unarchive the Spack tarball and set it up according to step 1 above. 
-
-Unarchive the cache/source-code tarball into some directory, e.g., `$SPACK_ROOT/thirdparty`, and create the file `$HOME/.spack/mirrors.yaml` with the contents
-```
-mirrors:
-  local_filesystem: file:///work/user/spack-system/thirdparty/ # i.e., path to $SPACK_ROOT/thirdparty
-```
-Now, work through step 2 above on the host node, and Spack should locate the required packages in your local filesystem mirror directory.
-
-Finish with `spack find` to show all the packages installed. 
-
-## 4. Install the stack packages required by Proteus
-
-**Step 4a. Setup a new Spack repo**
-
-Follow Step 1 above, but name your Spack repo `proteus-stack`. The `spack find` command should return the message: `==> 0 installed packages`.
-
-**Step 4b. Setup your preferred compilers**
-
-If you are using system compilers, something as simple as `module load <your_preferred_system_compiler>` should suffice. 
-
-If you have installed custom compilers, then you should setup a script file `setup-compilers.sh` with the following contents:
-
-```
-details coming
+-rw-r----- 1 user group   6685201 Jul 17 20:24 spack-develop-2018.07.10.zip
+-rw-r----- 1 user group     61440 Jul 27 23:45 spack-scripts.tar
+-rw-r----- 1 user group    317440 Jul 20 14:43 thirdparty-gcc-7.3.0-packages.tar
+-rw-r----- 1 user group 171550720 Jul 20 12:26 thirdparty-gcc-7.3.0-sources.tar
+-rw-r----- 1 user group    153600 Jul 27 15:14 thirdparty-libelf.tar
+-rw-r----- 1 user group   1095680 Jul 23 13:59 thirdparty-proteus-stack-packages.tar
+-rw-r----- 1 user group 364257280 Jul 23 16:13 thirdparty-proteus-stack-sources.tar
 ```
 
-Then, `source setup-compilers.sh`, and check that the compiler is properly set, e.g., `which gcc` , `gcc --version` , etc.
+## Step 3. Install the Spack software 
 
-**Step 4c. Install the Proteus stack -- the remote-tarball way**
+`$ ./spack-setup-3-install-spack.sh <spack_dir>`
 
-Inside the `proteus-stack` repo:
+where `<spack_dir>` is the directory where the Proteus stack software will reside.
 
+## Step 4. Install the Proteus stack software into the Spack repository
+
+`$ cd <stack_dir>`
+
+- Setup the compiler that is known to successfully install Spack packages. Instructions on how to do this are found in **Appendix A**.
+- A typical work flow for `gcc-4.9.3` will look like:
+
+`$ module load gcc/4.9.3`
+
+- It is important to confirm that the compiler you wanted is actually loaded.
+
+`$ gcc --version`
+
+- Now, install the packages needed to build Proteus.
+
+`$ ./scripts/0-install-gcc-proteus-stack.sh gcc@4.9.3`
+
+## Step 5. Build the Proteus software using a Proteus stack
+
+`$ cd <proteus_dir>`
+
+- where `<proteus_dir>` is the root direction of Proteus software
+- This directory can be located anywhere.
+- There can be multiple of these directories.
+
+`$ <stack_dir>/scripts/0-build-proteus.sh` 
+
+- This will build Proteus and install the following files and directories into `<proteus_dir>`:
 ```
-$ wget http://192.237.213.149/spack_src/1.4/spack-packages.tar.gz
-$ wget http://192.237.213.149/spack_src/1.4/thirdparty-proteus-stack-sources.tar.gz
-$ tar xfv spack-packages.tar.gz
-$ tar xfv thirdparty-proteus-stack-sources.tar.gz
-```
-Create or modify the file `$HOME/.spack/mirrors.yaml` with the contents
-```
-mirrors:
-  local_filesystem: file:///work/user/proteus-stack/thirdparty/ # i.e., path to $SPACK_ROOT/thirdparty
+rwxr-x---  1 user group   100 Jul 28 11:55 0-README.txt
+rwxr-x---  1 user group  3590 Jul 28 11:55 1-setup-proteus.sh*
+rw-r-----  1 user group   605 Jul 28 11:54 2-makefile
+rwxr-x---  1 user group   365 Jul 28 11:56 make.sh*
+drwxr-x--- 2 user group  4096 Jul 28 11:56 bin/
+drwxr-x--- 4 user group  4096 Jul 28 11:55 python/
 ```
 
-Then, install the packages required by Proteus:
+**To rebuild this version of Proteus:** 
 
+`$ source <proteus_dir>/1-setup-proteus.sh`    # needed only once per session
+
+- Revise the source code. 
+
+`$ ./make.sh `
+
+**To rebuild this version of Proteus against a different Proteus stack:**
+
+`$ ./make.sh clean`
+
+`$ <different_stack_dir>/scripts/0-build-proteus.sh` 
+ 
+**To execute this version of Proteus:**
+
+`$ source <proteus_dir>/1-setup-proteus.sh`    # needed only once per session
+
+`$ cd <case_dir>`
+
+`$ which parun`   # just for confirmation
+
+`$ parun ...`
+
+
+## Appendix A: Finding compilers that may be able to install Spack packages 
+
+- In my limited experience, many compilers cannot fully install the Proteus stack. 
+
+- Below is a typical work flow.
 ```
-$ spack spec proteus-stack # just to ensure things are working
-$ spack install proteus-stack
-# ... The build should take several hours.
-$ spack find # to see which packages have been installed
+$ cd <stack_dir>
+
+$ ./scripts/1-add-compiler.sh 
+$ ./scripts/2-try-compiler.sh 
+$ ./scripts/2-try-compiler.sh gcc@4.4.7
+
+$ module load gcc/4.9.3
+$ ./scripts/1-add-compiler.sh 
+$ ./scripts/2-try-compiler.sh gcc@4.9.3
+
+$ module load gcc/7.3.0
+$ ./scripts/1-add-compiler.sh 
+$ ./scripts/2-try-compiler.sh gcc@7.3.0
 ```
-
-**Alternate Step 4c. Install the Proteus stack -- the fetch-latest-packages-from-the-internet way**
-
-Details coming soon. 
-
-## 5. Install Proteus via a Spack package
-
-Details coming soon. 
