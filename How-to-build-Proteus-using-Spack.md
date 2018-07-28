@@ -1,6 +1,6 @@
 ## Useful information before beginning
 
-**Warning:** This is a work in progress. Expect changes. We are in the final stages of testing. Files will be uploaded soon. 
+**Warning:** This is a work in progress. Expect changes. We are in the final stages of testing. A full set of files will be uploaded soon. 
 
 Spack works only on Linux and MacOS platforms. Windows is [not supported](https://github.com/spack/spack/issues/1515).
 
