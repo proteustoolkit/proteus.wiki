@@ -125,7 +125,7 @@ drwxr-x--- 4 user group  4096 Jul 28 11:55 python/
 
 - In my limited experience, many system compilers fail for various reasons to install the full Proteus stack. 
 
-- The approach we have adopted that has been most consistent has been to build `gcc-7.3.0` and binutils using a suitable system compiler, and then use the Spack-installed `gcc-7.3.0` to build the Proteus stack and source. 
+- The approach we have adopted that has been most consistent has been to build `gcc-7.3.0` and `binutils` using a suitable system compiler. Then we use the installed `Spack gcc-7.3.0` to build the Proteus stack and any Proteus source installations. 
 
 - One can use a `system gcc-7.3.0` to build the `Spack gcc-7.3.0`. In fact, we had to do this very thing in order to build the full Proteus stack on one of our systems. 
 
