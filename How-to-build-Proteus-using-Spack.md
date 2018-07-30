@@ -1,6 +1,6 @@
 ## Useful information before beginning
 
-**Warning:** This is a work in progress. Expect changes. We are in the final stages of testing. A full set of files will be uploaded soon, but enough are present that should get you through Step 3 and Appendix A. 
+**Warning:** This is a work in progress. Expect changes. We are in the final stages of testing. A full set of files will be uploaded soon, but enough files are present that should get you through Step 3 and Appendix A. The files should work fine on Linux. Testing on MacOS is in progress. 
 
 Spack works only on Linux and MacOS platforms. Windows is [not supported](https://github.com/spack/spack/issues/1515).
 
@@ -14,7 +14,7 @@ The 5 steps involve only a total of 10 commands, 6 of which are standard Unix co
 
 The beauty of this approach is that only one Proteus stack is needed to support any number of independent Proteus builds (all on one computer system, of course). Also, if one has different variants of Proteus stacks, any Proteus installation can build against any Proteus stack at any time. Like the HashDist approach, there will be consistency in Proteus builds on any system. 
 
-Direct any questions to: greg.burgreen@msstate.edu
+Direct any questions to: greg dot burgreen at msstate dot edu
 
 ## Step 1. Download the spack-setup.tar installation package
 
@@ -32,7 +32,7 @@ rwxr-x--- user/group 1177 2018-07-28 13:15 spack-setup-2-transfer-archives.sh
 rwxr-x--- user/group 2153 2018-07-28 13:15 spack-setup-3-install-spack.sh
 ```
 
-## Step 2. Transfer the required archives to the target host
+## Step 2. Transfer the required archives to the target system
 
 - Optionally, modify `spack-setup-1-names-proteus.sh` to reflect
 which specific archives you want to transfer.
@@ -54,9 +54,9 @@ which specific archives you want to transfer.
 
 ## Step 3. Install the Spack software 
 
-`$ ./spack-setup-3-install-spack.sh <spack_dir>`
+`$ ./spack-setup-3-install-spack.sh <stack_dir>`
 
-where `<spack_dir>` is the directory where the Proteus stack software will reside.
+where `<stack_dir>` is the directory where the Proteus stack software will reside.
 
 ## Step 4. Install the Proteus stack software into the Spack repository
 
@@ -122,9 +122,13 @@ drwxr-x--- 4 user group  4096 Jul 28 11:55 python/
 `$ parun ...`
 
 
-## Appendix A: Finding suitable compilers that install Spack packages 
+## Appendix A: Finding suitable system compilers that install Spack packages 
 
-- In my limited experience, many compilers cannot fully install the Proteus stack. 
+- In my limited experience, many system compilers fail for various reasons to install the full Proteus stack. 
+
+- The approach we have adopted that has been most consistent has been to build `gcc-7.3.0` and binutils using a suitable system compiler, and then use the Spack-installed `gcc-7.3.0` to build the Proteus stack and source. 
+
+- One can use a `system gcc-7.3.0` to build the `Spack gcc-7.3.0`. In fact, we had to do this very thing in order to build the full Proteus stack on one of our systems. 
 
 - Below is a typical work flow.
 ```
