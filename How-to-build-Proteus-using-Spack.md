@@ -36,12 +36,11 @@ rwxr-x--- user/group 2153 2018-07-28 13:15 spack-setup-3-install-spack.sh
 
 - Optionally, modify `spack-setup-1-names-proteus.sh` to reflect
 which specific archives you want to transfer.
-- Optionally, modify `spack-setup-2-transfer-archives.sh` to reflect how to transfer them. 
-- By default, `wget` will retrieve all archives from the `<url>` defined in Step 1. 
+- Optionally, modify `spack-setup-2-transfer-archives.sh` to reflect how to transfer them. Inside this script, there are options that can be easily edited to `cp` or `scp` files too. 
 
-`$ ./spack-setup-2-transfer-archives.sh transfer`
+`$ ./spack-setup-2-transfer-archives.sh wget`
 
-- This will transfer 7 archive files:
+- This will transfer 7 archive files from the `<url>` defined in Step 1:
 ```
 -rw-r----- 1 user group   6685201 Jul 17 20:24 spack-develop-2018.07.10.zip
 -rw-r----- 1 user group     61440 Jul 27 23:45 spack-scripts.tar
