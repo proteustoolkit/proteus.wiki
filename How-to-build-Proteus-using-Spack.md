@@ -1,6 +1,6 @@
 ## Useful information before beginning
 
-**Warning:** This is a work in progress. Expect changes. We are in the final stages of testing. A full set of files will be uploaded soon, but enough files are present that should get you through Step 3 and Appendix A. The files should work fine on Linux. Testing on MacOS is in progress. 
+**Warning:** This is a work in progress. This set of build scripts work on Linux systems. Testing on MacOS is in final stages of refinement. 
 
 Spack works only on Linux and MacOS platforms. Windows is [not supported](https://github.com/spack/spack/issues/1515).
 
@@ -12,7 +12,7 @@ Ensure your system has the minimum Spack [prerequisites](https://spack.readthedo
 
 The 5 steps involve only a total of 10 commands, 6 of which are standard Unix commands.
 
-The beauty of this approach is that only one Proteus stack is needed to support any number of independent Proteus builds (all on one computer system, of course). Also, if one has different variants of Proteus stacks, any Proteus installation can build against any Proteus stack at any time. Like the HashDist approach, there will be consistency in Proteus builds on any system. 
+The beauty of this approach is that only one Proteus stack is needed to support any number of independent Proteus builds (all on one computer system, of course). Also, if one has different variants of Proteus stacks, any Proteus installation can build against any Proteus stack at any time. Like the HashDist approach, there should be consistency in Proteus builds on any system. 
 
 Direct any questions to: greg dot burgreen at msstate dot edu
 
@@ -20,7 +20,7 @@ Direct any questions to: greg dot burgreen at msstate dot edu
 
 `$ wget <url>/spack-setup.tar`
 
-where `<url>` = ftp://ftp.hpc.msstate.edu/outgoing/burgreen/spack-proteus/0.1/
+where `<url>` = ftp://ftp.hpc.msstate.edu/outgoing/burgreen/spack-proteus/0.2/
 
 `$ tar xfv spack-setup.tar`
 
@@ -42,16 +42,16 @@ which specific archives you want to transfer.
 
 - This will transfer 7 archive files from the `<url>` defined in Step 1:
 ```
+-rw-r----- 1 user group    317440 Jul 20 14:43 packages-builtin-gcc-7.3.0.tar
+-rw-r----- 1 user group   1095680 Jul 23 13:59 packages-builtin-proteus-stack.tar
+-rw-r----- 1 user group 171550720 Jul 20 12:26 sources-thirdparty-gcc-7.3.0.tar
+-rw-r----- 1 user group    153600 Jul 27 15:14 sources-thirdparty-libelf.tar
+-rw-r----- 1 user group 364257280 Jul 23 16:13 sources-thirdparty-proteus-stack.tar
 -rw-r----- 1 user group   6685201 Jul 17 20:24 spack-develop-2018.07.10.zip
 -rw-r----- 1 user group     61440 Jul 27 23:45 spack-scripts.tar
--rw-r----- 1 user group    317440 Jul 20 14:43 thirdparty-gcc-7.3.0-packages.tar
--rw-r----- 1 user group 171550720 Jul 20 12:26 thirdparty-gcc-7.3.0-sources.tar
--rw-r----- 1 user group    153600 Jul 27 15:14 thirdparty-libelf.tar
--rw-r----- 1 user group   1095680 Jul 23 13:59 thirdparty-proteus-stack-packages.tar
--rw-r----- 1 user group 364257280 Jul 23 16:13 thirdparty-proteus-stack-sources.tar
 ```
 
-## Step 3. Install the Spack software 
+## Step 3. Install the Spack software
 
 `$ ./spack-setup-3-install-spack.sh <stack_dir>`
 
@@ -70,9 +70,17 @@ where `<stack_dir>` is the directory where the Proteus stack software will resid
 
 `$ gcc --version`
 
-- Now, install the packages needed to build Proteus.
+**For Linux systems:**
 
-`$ ./scripts/0-install-gcc-proteus-stack.sh gcc@4.9.3`
+- Install both a custom version of gcc-7.3.0 and the packages needed to build Proteus.
+
+`$ ./scripts/install-gcc-proteus-stack.sh gcc@4.9.3`
+
+**For MacOS systems:**
+
+- Use the native clang compiler to install only the packages needed to build Proteus.
+
+`$ ./scripts/install-proteus-stack.sh clang@9.1.0-apple`
 
 ## Step 5. Build the Proteus software using a Proteus stack
 
@@ -82,7 +90,7 @@ where `<stack_dir>` is the directory where the Proteus stack software will resid
 - This directory can be located anywhere.
 - There can be multiple of these directories.
 
-`$ <stack_dir>/scripts/0-build-proteus.sh` 
+`$ <stack_dir>/scripts/build-proteus.sh` 
 
 - This will build Proteus and install the following files and directories into `<proteus_dir>`:
 ```
@@ -108,7 +116,7 @@ drwxr-x--- 4 user group  4096 Jul 28 11:55 python/
 
 `$ ./make.sh clean`
 
-`$ <different_stack_dir>/scripts/0-build-proteus.sh` 
+`$ <different_stack_dir>/scripts/build-proteus.sh` 
  
 **To execute this version of Proteus:**
 
@@ -120,28 +128,33 @@ drwxr-x--- 4 user group  4096 Jul 28 11:55 python/
 
 `$ parun ...`
 
+**To share the Proteus stack or Proteus builds, simply change directory access privileges.**
+
+`$ chmod 777 <stack_dir> <proteus_dir>`
 
 ## Appendix A: Finding suitable system compilers that install Spack packages 
 
 - In our limited experience, many system compilers fail for various reasons to install the full Proteus stack. 
 
-- The approach that has been most consistent for us has been to build `gcc-7.3.0` and `binutils` using a suitable system compiler. Then, we use the installed `Spack gcc-7.3.0` to build the Proteus stack and any Proteus source installations. The current scripts follow this approach too. We will revise the scripts soon to allow a system compiler to build the full stack as well as allow the build process to use optimized system libraries (e.g., blas, mpi). 
+- On Linux systems. the approach that has been most consistent for us has been to build `gcc-7.3.0` and `binutils` using a suitable system compiler. Then, we use the installed `Spack gcc-7.3.0` to build the Proteus stack and any Proteus source installations. The current scripts follow this approach too. We will revise the scripts soon to allow a system compiler to build the full stack as well as allow the build process to use optimized system libraries (e.g., blas, mpi). 
 
 - One can use a `system gcc-7.3.0` to build the `Spack gcc-7.3.0`. In fact, we had to do this very thing in order to build the full Proteus stack on one of our systems. 
+
+- On MacOS systems, one can build `gcc-7.3.0` using a `clang` compiler, but gcc on a Mac does not play well with cmake and other packages. 
 
 - Below is a typical work flow.
 ```
 $ cd <stack_dir>
 
-$ ./scripts/1-add-compiler.sh 
-$ ./scripts/2-try-compiler.sh 
-$ ./scripts/2-try-compiler.sh gcc@4.4.7
+$ ./scripts/add-compiler.sh 
+$ ./scripts/try-compiler.sh 
+$ ./scripts/try-compiler.sh gcc@4.4.7
 
 $ module load gcc/4.9.3
-$ ./scripts/1-add-compiler.sh 
-$ ./scripts/2-try-compiler.sh gcc@4.9.3
+$ ./scripts/add-compiler.sh 
+$ ./scripts/try-compiler.sh gcc@4.9.3
 
 $ module load gcc/7.3.0
-$ ./scripts/1-add-compiler.sh 
-$ ./scripts/2-try-compiler.sh gcc@7.3.0
+$ ./scripts/add-compiler.sh 
+$ ./scripts/try-compiler.sh gcc@7.3.0
 ```
