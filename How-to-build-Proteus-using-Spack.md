@@ -1,6 +1,6 @@
 ## Useful information before beginning
 
-**Warning:** This is a work in progress. This set of build scripts work on Linux systems. Testing on MacOS is in final stages of refinement. 
+**Warning:** This is a work in progress. This set of build scripts seem to work well on Linux systems. Testing on MacOS is in final stages of refinement. 
 
 Spack works only on Linux and MacOS platforms. Windows is [not supported](https://github.com/spack/spack/issues/1515).
 
@@ -141,6 +141,8 @@ drwxr-x--- 4 user group  4096 Jul 28 11:55 python/
 - One can use a `system gcc-7.3.0` to build the `Spack gcc-7.3.0`. In fact, we had to do this very thing in order to build the full Proteus stack on one of our systems. 
 
 - On MacOS systems, one can build `gcc-7.3.0` using a `clang` compiler, but gcc on a Mac does not play well with cmake and other packages. 
+
+**Be advised: a system compiler succeed on installing this small package, but may fail for various other reasons during the build of the list of more complex Proteus stack packages. If this happens, setup another system compiler, and try again.**
 
 - Below is a typical work flow.
 ```
