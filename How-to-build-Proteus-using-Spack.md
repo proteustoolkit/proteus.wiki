@@ -1,6 +1,8 @@
 ## Useful information before beginning
 
-**Warning:** This remains a work in progress. This set of build scripts seem to reliably builds Proteus on Linux systems, and it also builds Proteus on MacOSX, though not as robustly. 
+**Warning:** This remains a work in progress. This set of build scripts seem to reliably builds Proteus on Linux systems, and it also builds Proteus on MacOSX, though not as robustly. Shell programming is brittle at best. I surely expect some issues.
+
+Direct any questions to: greg dot burgreen at msstate dot edu
 
 Spack works only on Linux and MacOS platforms. Windows is [not supported](https://github.com/spack/spack/issues/1515).
 
@@ -70,11 +72,17 @@ where `<stack_dir>` is the directory where the Proteus stack software will resid
 
 `$ gcc --version`
 
-**For Linux systems:**
+**For reliable installation on Linux systems:**
 
 - Install both a custom `gcc-7.3.0` compiler and the packages needed to build Proteus. See explanation in Appendix A.
 
 `$ ./scripts/install-gcc-proteus-stack.sh gcc@4.9.3`
+
+**For risky installation on Linux systems using the system compiler only:**
+
+- Use a suitable native Linux compiler to install the packages needed to build Proteus. See explanation in Appendix A. Don't be surprised if the installation fails.
+
+`$ ./scripts/install-proteus-stack.sh gcc@5.3.0`
 
 **For MacOS systems:**
 
