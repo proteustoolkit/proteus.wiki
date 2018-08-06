@@ -1,8 +1,6 @@
 ## Useful information before beginning
 
-**Warning:** This remains a work in progress. This set of build scripts seem to reliably builds Proteus on Linux systems, and it also builds Proteus on MacOSX, though not as robustly. Shell programming is brittle at best. I surely expect some issues.
-
-Direct any questions to: greg dot burgreen at msstate dot edu
+**Warning:** This remains a work in progress. This set of build scripts reliably builds Proteus on Linux systems and also works on MacOSX, though not as robustly. Shell programming is brittle at best and is like death by 1000 paper cuts. I surely expect some initial issues with this approach. Direct any questions to: greg dot burgreen at msstate dot edu, or post them on the Proteus slack channel #spack_issues. 
 
 Spack works only on Linux and MacOS platforms. Windows is [not supported](https://github.com/spack/spack/issues/1515).
 
@@ -38,9 +36,9 @@ rwxr-x--- user/group 2153 2018-07-28 13:15 spack-setup-3-install-spack.sh
 
 - Optionally, modify `spack-setup-1-names-proteus.sh` to reflect
 which specific archives you want to transfer.
-- Optionally, modify `spack-setup-2-transfer-archives.sh` to reflect how to transfer them. Inside this script, there are options that can be easily edited to `cp` or `scp` files too. 
+- Optionally, modify `spack-setup-2-transfer-archives.sh` to reflect how to transfer them. Inside this script, there are options that can be easily modified to `wget`, `cp`, or `scp` files. 
 
-`$ ./spack-setup-2-transfer-archives.sh wget`
+`$ ./spack-setup-2-transfer-archives.sh  wget`
 
 - This will transfer 7 archive files from the `<url>` defined in Step 1:
 ```
@@ -54,7 +52,7 @@ which specific archives you want to transfer.
 ```
 
 ## Step 3. Install the Spack software
-:walking_man: 
+ 
 `$ ./spack-setup-3-install-spack.sh <stack_dir>`
 
 where `<stack_dir>` is the directory where the Proteus stack software will reside.
@@ -64,7 +62,7 @@ where `<stack_dir>` is the directory where the Proteus stack software will resid
 `$ cd <stack_dir>`
 
 - Setup the compiler that is known to successfully install Spack packages. Instructions on how to do this are found in **Appendix A**.
-- A typical work flow for `gcc-4.9.3` will look like:
+- For example, a typical work flow on Linux for `gcc-4.9.3` will look like:
 
 `$ module load gcc/4.9.3`
 
@@ -74,19 +72,19 @@ where `<stack_dir>` is the directory where the Proteus stack software will resid
 
 **For reliable installation on Linux systems:**
 
-- Install both a custom `gcc-7.3.0` compiler and the packages needed to build Proteus. See explanation in Appendix A.
+- This script will install both a custom `gcc-7.3.0` compiler and the packages needed to build Proteus. See explanation in Appendix A.
 
 `$ ./scripts/install-gcc-proteus-stack.sh gcc@4.9.3`
 
 **For risky installation on Linux systems using the system compiler only:**
 
-- Use a suitable native Linux compiler to install the packages needed to build Proteus. See explanation in Appendix A. Don't be surprised if the installation fails.
+- Use a suitable native Linux compiler to install only the packages needed to build Proteus. See explanation in Appendix A. Don't be surprised if this installation fails.
 
 `$ ./scripts/install-proteus-stack.sh gcc@5.3.0`
 
 **For MacOS systems:**
 
-- Use a suitable native `clang` compiler to install the packages needed to build Proteus. See explanation in Appendix A. 
+- Use a suitable native `clang` compiler to install only the packages needed to build Proteus. See explanation in Appendix A. Don't be surprised if this installation fails.
 
 `$ ./scripts/install-proteus-stack.sh clang@9.1.0-apple`
 
@@ -144,11 +142,11 @@ drwxr-x--- 4 user group  4096 Jul 28 11:55 python/
 
 - In our limited experience, many system compilers fail for various reasons to install the full Proteus stack. 
 
-- On Linux systems, the approach that has been most consistent for us has been to build `gcc-7.3.0` and `binutils` using a suitable system compiler. Then, we use the installed `Spack gcc-7.3.0` to build the Proteus stack and any Proteus source installations. The current scripts follow this approach too. We will revise the scripts soon to allow a system compiler to build the full stack as well as allow the build process to use optimized system libraries (e.g., blas, mpi). 
+- On Linux systems, the approach that has been most consistent for us has been to build `gcc-7.3.0` and `binutils` using a suitable system compiler. Then, use the installed `Spack gcc-7.3.0` to build the Proteus stack and any Proteus source installations. The current scripts follow this approach too. We will revise the scripts soon to allow the build process to use optimized system libraries (e.g., system blas, system mpi, etc). 
 
-- One can use a `system gcc-7.3.0` to build the `Spack gcc-7.3.0`. In fact, we had to do this very thing in order to reliably build the full Proteus stack on our systems. 
+- Do note that one can use a `system gcc-7.3.0` to build the `Spack gcc-7.3.0`. In fact, we had to do this very thing in order to reliably build the full Proteus stack on our systems. 
 
-- On MacOS systems, one can build `gcc-7.3.0` using a `clang` compiler, but `gcc` on a Mac does not play well with `cmake` and other packages. 
+- On MacOS systems, one can build `Spack gcc-7.3.0` using a `clang` compiler, but `gcc` on a Mac does not play well with `cmake` and other packages. 
 
 **Be advised: 
 A system compiler may succeed in installing the small package (libelf) related to try-compiler.sh, but may fail for various other reasons during the build of the more complex stack packages. If this happens, setup another system compiler, and try again.**
