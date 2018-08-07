@@ -12,7 +12,22 @@ The following commands will get you
 
 ***
 # For Users with Access to ERDC HPC Machines (Parallel)
-In order to view large simulations, we can make use of a ParaView Server and perform the rendering on HPC machines. For ERDC HPC users specifically, there is a very useful configuration file (i.e. `default_servers.pvsc`) that sets the server up remotely from your local machine. You can obtain this configuration file from one of the core developers.
+In order to view large simulations, we can make use of a ParaView Server and perform the rendering on HPC machines. For ERDC HPC users specifically, there is a very useful configuration file (i.e. `default_servers.pvsc`) that sets the server up remotely from your local machine. You can obtain this configuration file from one of the core developers or you can search for one on the HPC systems:
+```
+find /apps/DAAC/paraview/ -name "*.pvsc" 
+/apps/DAAC/paraview/5.2.0/local/default_servers.pvsc
+/apps/DAAC/paraview/5.2.0/lib/paraview-5.2/default_servers.pvsc
+/apps/DAAC/paraview/5.3.0/local/default_servers.pvsc
+/apps/DAAC/paraview/5.3.0/lib/paraview-5.3/default_servers.pvsc
+/apps/DAAC/paraview/5.4.1/local/default_servers.pvsc
+/apps/DAAC/paraview/5.4.1/lib/paraview-5.4/default_servers.pvsc
+/apps/DAAC/paraview/5.0.1/local/default_servers.pvsc
+/apps/DAAC/paraview/5.0.1/lib/paraview-5.0/default_servers.pvsc
+/apps/DAAC/paraview/5.4.1_gl2_cuda/local/default_servers.pvsc
+/apps/DAAC/paraview/5.4.1_gl2_cuda/lib/paraview-5.4/default_servers.pvsc
+/apps/DAAC/paraview/5.1.2/local/default_servers.pvsc
+/apps/DAAC/paraview/5.1.2/lib/paraview-5.1/default_servers.pvsc
+```
 
 1. From your local machine and a kerberized shell, start an instance of `paraview`.
 2. Go to `File->Connect`. This prompts you to load the `.pvsc` file.
