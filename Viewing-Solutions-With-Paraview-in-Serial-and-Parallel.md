@@ -45,13 +45,13 @@ find /apps/DAAC/paraview/ -name "*.pvsc"
 
 # Tip
 
-You only need to login once to HPCMP in a single shell (for Yubikey users) if you modify your `.ssh/config` file with the following lines:
+You only need to login once to an HPC machine via HPCMP in a single shell (for Yubikey users) if you modify your `.ssh/config` file with the following lines:
 
 ```
-Host HPCMP.HPC.MIL
+Host topaz.erdc.hpc.mil
   ControlPath ~/.ssh/%r@%h:%p
   ControlMaster auto
   ControlPersist 10m
 ```
-You can add additional domains like `topaz` or `onyx` to directly `ssh` into those domains in a second shell after connecting once.
+You can add additional domains like `excalibur` or `onyx` to directly `ssh` into those domains in a second shell after connecting once.
  
