@@ -80,7 +80,7 @@ where `<stack_dir>` is the directory where the Proteus stack software will resid
 
 - Use a suitable native Linux compiler to install only the packages needed to build Proteus. See explanation in Appendix A. Don't be surprised if this installation fails.
 
-`$ ./scripts/install-proteus-stack.sh gcc@5.3.0`
+`$ ./scripts/install-proteus-stack.sh gcc@4.9.3`
 
 **For MacOS systems:**
 
