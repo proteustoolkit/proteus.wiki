@@ -112,9 +112,15 @@ drwxr-x--- 4 user group  4096 Jul 28 11:55 python/
 
 `$ source <proteus_dir>/1-setup-proteus.sh`    # needed only once per session
 
-- Revise the source code. 
+- If you revise only python source code. 
 
 `$ ./make.sh `
+
+- If you revise any non-python source code.
+ 
+`$ ./make.sh clean`
+
+`$ <stack_dir>/scripts/build-proteus.sh`
 
 **To rebuild this version of Proteus against a different Proteus stack:**
 
