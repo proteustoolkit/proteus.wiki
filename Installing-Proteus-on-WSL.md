@@ -21,13 +21,24 @@ git checkout stable/proteus`
 * Build Proteus.
 `make develop`
 * Add the export paths to your .bashrc file:
+
 `export PATH=$HOME/proteus/linux2/bin:${PATH}`
+
 `export LD_LIBRARY_PATH=$HOME/proteus/linux2/lib:${PATH}`
+
 `export LD_LIBRARY_PATH=$HOME/proteus/linux2/lib64:${PATH}`
+
 `export CC=mpicc`
+
 `export CXX=mpicxx`
-* Once Proteus is built add lfs and test the Proteus install. 
-`sudo apt install git-lfs
-git lfs fetch
-git lfs checkout
-make test`
+* Once Proteus is built add lfs and test the Proteus install.
+ 
+`sudo apt install git-lfs`
+
+`git lfs fetch`
+
+`git lfs checkout`
+
+`make test`
+
+
