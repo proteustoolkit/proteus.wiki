@@ -20,6 +20,12 @@ git checkout stable/proteus`
 `hashdist/bin/hit remote add http://192.237.213.149/hashdist_src --objects="source"`
 * Build Proteus.
 `make develop`
+* Add the export paths to your .bashrc file:
+`export PATH=$HOME/proteus/linux2/bin:${PATH}`
+`export LD_LIBRARY_PATH=$HOME/proteus/linux2/lib:${PATH}`
+`export LD_LIBRARY_PATH=$HOME/proteus/linux2/lib64:${PATH}`
+`export CC=mpicc`
+`export CXX=mpicxx`
 * Once Proteus is built add lfs and test the Proteus install. 
 `sudo apt install git-lfs
 git lfs fetch
