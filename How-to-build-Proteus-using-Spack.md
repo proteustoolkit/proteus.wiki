@@ -20,7 +20,7 @@ Direct any questions to: greg dot burgreen at msstate dot edu
 
 `$ wget <url>/spack-setup.tar`
 
-where `<url>` = ftp://ftp.hpc.msstate.edu/outgoing/burgreen/spack-proteus/0.2/
+where `<url>` = ftp://ftp.hpc.msstate.edu/outgoing/burgreen/spack-proteus/0.3/
 
 `$ tar xfv spack-setup.tar`
 
@@ -92,7 +92,7 @@ where `<stack_dir>` is the directory where the Proteus stack software will resid
 
 `$ cd <proteus_dir>`
 
-- where `<proteus_dir>` is the root direction of Proteus software
+- where `<proteus_dir>` is the root direction of existing Proteus software
 - This directory can be located anywhere.
 - There can be multiple of these directories.
 
