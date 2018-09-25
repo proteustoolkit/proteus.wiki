@@ -12,7 +12,7 @@ Ensure your system has the minimum Spack [prerequisites](https://spack.readthedo
 
 The 5 steps involve only a total of 10 commands, 6 of which are standard Unix commands.
 
-The beauty of this approach is that only one Proteus stack is needed to support any number of independent Proteus builds (all on one computer system, of course). Also, if one has different variants of Proteus stacks, any Proteus installation can build against any Proteus stack at any time. Like the HashDist approach, there should be consistency in Proteus builds on any system. 
+The beauty of this approach is that only one Proteus stack is needed to support any number of independent Proteus builds (all on one computer system, of course). Also, if one has different variants of Proteus stacks, any Proteus installation can build against any Proteus stack at any time. Like the HashDist approach, there should be consistency in Proteus builds on any system. However, it may be the case that only one process can compile against a Proteus stack at a time. If so, then perhaps each user needs to create their own personal stack.
 
 Direct any questions to: greg dot burgreen at msstate dot edu
 
