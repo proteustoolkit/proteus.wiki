@@ -10,12 +10,14 @@ Make a local copy of your fork.
 
 # 3. Add the original repository as a remote
 
-When you push/pull changes into your local repository, it is done based on a remote repository (the one on GitHub). You can check which remotes are associated with your repository through `git remote -v`. By default, there will be a remote named `origin` which is associated with where you cloned your repository. You can add the original repo as a remote as well through:
+When you push/pull changes into your local repository, it is done based on a remote repository (the one on GitHub). You can check which remotes are associated with your repository through `git remote -v`. By default, there will be a remote named `origin` which is associated with where you cloned your repository. You can add the original repo as a remote as well through
 
-`git remote add upstream git@github.com:erdc/proteus.git`
+`git remote add upstream git@github.com:erdc/proteus.git`.
 
 You can then get updates from the `upstream` remote through 
+
 `git fetch upstream`. 
+
 The keyword `upstream` was arbitrarily chosen; it can in fact be anything you choose (e.g. radish, puppy, originalRepo, etc.).
 
 # 4. Checkout `master` and making a feature branch
@@ -30,7 +32,7 @@ You now have a local copy of the original repository's master branch. If you wan
 
 and then make the commits as usual. When you need to push to a remote repository, you should push to `origin`, your fork of the original repository:
 
-`git push -u origin nameOfBranch` 
+`git push -u origin nameOfBranch`.
 
 # 5. Pull requests
 
