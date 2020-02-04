@@ -26,7 +26,7 @@ You now have a local copy of the original repository's master branch. If you wan
 
 `git checkout -b nameOfBranch`
 
-and then make the commits as usual. When you need to push to a remote repository, you can push to `origin`, your fork of the original repository:
+and then make the commits as usual. When you need to push to a remote repository, you should push to `origin`, your fork of the original repository:
 
 `git push -u origin nameOfBranch` 
 
@@ -34,4 +34,4 @@ and then make the commits as usual. When you need to push to a remote repository
 
 From the fork, you can then start a pull request against the original repository with your feature branch.
 
-The process may seem unnecessarily long, but it helps keep the original repository free of unnecessary branches and of unintended changes.  
+The process may seem unnecessarily long, but it helps keep the original repository free of unnecessary branches and of unintended changes.
