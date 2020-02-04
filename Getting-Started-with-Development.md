@@ -1,3 +1,11 @@
+The following guides will be useful for those new to software development with GitHub:
+
+https://guides.github.com/activities/hello-world/
+
+https://guides.github.com/introduction/git-handbook/
+
+There are other guides as well which can be found in https://guides.github.com/.
+
 The following are instructions for getting started with development on the Proteus project:
 
 # 1. Fork the repository
