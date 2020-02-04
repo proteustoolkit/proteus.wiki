@@ -14,7 +14,9 @@ When you push/pull changes into your local repository, it is done based on a rem
 
 `git remote add upstream git@github.com:erdc/proteus.git`
 
-You can then get updates from the `upstream` remote through `git fetch upstream`. The keyword `upstream` was arbitrarily chosen; it can in fact be anything you choose (e.g. radish, puppy, originalRepo, etc.).
+You can then get updates from the `upstream` remote through 
+`git fetch upstream`. 
+The keyword `upstream` was arbitrarily chosen; it can in fact be anything you choose (e.g. radish, puppy, originalRepo, etc.).
 
 # 4. Checkout `master` and making a feature branch
 
