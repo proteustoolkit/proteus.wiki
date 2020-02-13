@@ -71,6 +71,6 @@ Make a copy of that branch
 
 Now rebase interactively
 
-`git rebase -i master featureBranch_rebase`
+`git rebase -i trackingMaster featureBranch_rebase`
 
 This will bring up a list of commits that you can keep or discard in an editor. You need to find all the commits that are unique to `featureBranch` and discard the remainder of the commits. Once the final list is obtained, you quit the editor and the rebasing operation begins. For each commit, you may need to resolve conflicts. Do so carefully, add the conflicting files, and then continue with `git rebase --continue`
