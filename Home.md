@@ -1,7 +1,7 @@
 Welcome to the proteus wiki!
 
 - [Home page and API documentation](http://proteustoolkit.org)
-- [Build Instructions](https://github.com/erdc-cm/proteus/wiki/How-to-Build-Proteus-Using-HashDist)
+- [Build Instructions](https://github.com/erdc-cm/proteus/wiki/How-to-Build-Proteus)
 - [Running Proteus Simulations](https://github.com/erdc-cm/proteus/wiki/Running-Proteus-Simulations)
 - [[Developer Notes]]
 - [[How to develop documentation]]
