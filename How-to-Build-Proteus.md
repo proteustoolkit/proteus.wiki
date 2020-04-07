@@ -3,8 +3,8 @@
 Issue the following command to obtain a copy of the Proteus development repository:
 
 ```{bash}
-git clone git@github.com:erdc-cm/proteus.git
-# or git clone https://github.com/erdc-cm/proteus.git for HTTPS or unauthenticated access
+git clone git@github.com:erdc/proteus.git
+# or git clone https://github.com/erdc/proteus.git for HTTPS or unauthenticated access
 ```
 
 ## Conda Build
@@ -79,19 +79,24 @@ git remote prune origin
 It is also difficult to test our builds regularly on Onyx, so we recommend using the branch specifically designed for tracking stable builds on Onyx (many other HPC systems are also included):
 
 ```{bash}
+module unload PrgEnv-cray 
+module load PrgEnv-gnu
+module load costinit
+module unload python3
+module load python3/gnu/3.5.1
+export PROTEUS_ARCH=onyx.gnu
+git clone https://github.com/erdc/proteus
 cd proteus
-git checkout stable/garnet
-export PROTEUS_ARCH='onyx.gnu'
 make develop
 ```
 
-In an interactive batch job (i.e. a compute node) you can do
+Try a simple test in an interactive batch job
 
 ```
-make test
+qsub -l select=1:ncpus=44:mpiprocs=44 -A ERDCV00898R40 -q debug -l walltime=001:00:00 -l application=proteus -I
+cd proteus/proteus/tests/ci
+aprun -n 44 parun poisson_3d_tetgen_p.py  poisson_3d_tetgen_c0p1_n.py -l 5 -v
 ```
-
-Note that on Garnet you will need to manually update your branches.
 
 ### Installing on the Stampede supercomputer
 
