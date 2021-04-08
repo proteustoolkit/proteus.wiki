@@ -4,12 +4,12 @@ By default, HashDist builds the packages in the stack from source using a standa
 
 Try getting this package:
 ```
-$ wget  http://levant.hrwallingford.com/hashdist_src/src/packs/tar.gz/zvsshm3k3qluzqinksyrspvwe22cnbqj
+$ wget  https://proteus.cee.lsu.edu/hashdist_src/src/packs/tar.gz/zvsshm3k3qluzqinksyrspvwe22cnbqj
 ```
 
 You should get something like this:
 ```
---2017-09-25 11:44:54--  http://levant.hrwallingford.com/hashdist_src/src/packs/tar.gz/zvsshm3k3qluzqinksyrspvwe22cnbqj
+--2017-09-25 11:44:54--  https://proteus.cee.lsu.edu/hashdist_src/src/packs/tar.gz/zvsshm3k3qluzqinksyrspvwe22cnbqj
 Connecting to 192.237.213.149:80... connected.
 HTTP request sent, awaiting response... 200 OK
 Length: 234332 (229K)
@@ -21,16 +21,16 @@ zvsshm3k3qluzqinksyrspvwe22cnbqj           100%[================================
 ```
 
 # Sources
-- http://levant.hrwallingford.com/hashdist_src
+- https://proteus.cee.lsu.edu/hashdist_src/
 
 You can use the source cache on **any** system, regardless of OS. The command to add it to your .hashdist/config.yaml is
 
 ```
-hit remote add http://levant.hrwallingford.com/hashdist_src --objects="source"
+hit remote add https://proteus.cee.lsu.edu/hashdist_src/ --objects="source"
 ```
 
 # Binaries
-- http://levant.hrwallingford.com/hashdist_ubuntu_14_04
+- https://proteus.cee.lsu.edu/hashdist_ubuntu_14_04
 
 To use these build caches, check which version of Linux you have:
 
@@ -41,7 +41,7 @@ lsb_release -a
 If a cache exists for your OS, then add the remote:
 
 ```
-hit remote add http://levant.hrwallingford.com/hashdist_ubuntu_16_10 --objects="build"
+hit remote add https://proteus.cee.lsu.edu/hashdist_ubuntu_16_10 --objects="build"
 ```
 
 If a cache doesn't exist for your OS, post it on the proteus slack channel.
@@ -51,13 +51,13 @@ If the `hit remote add` commands don't work, you can just modify your `${HOME}/.
 ```
 build_stores:
  - dir: ./bld
- - url: http://levant.hrwallingford.com/hashdist_ubuntu_14_04/bld
+ - url: https://proteus.cee.lsu.edu/hashdist_ubuntu_14_04/bld
 ```
 
 ```
 source_caches:
  - dir: ./src
- - url: http://levant.hrwallingford.com/hashdist_src/src
+ - url: https://proteus.cee.lsu.edu/hashdist_src/src
 ```
 
 # Adding a remote cache
